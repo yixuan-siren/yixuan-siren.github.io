@@ -1,0 +1,78 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {parseHTML} from 'linkedom';
+const manifest=JSON.parse(fs.readFileSync('migration/manifest.json','utf8'));
+assert.equal(manifest.failures.length,0,'Asset downloads must succeed');
+let checked=0;const errors=[];
+function checkLocal(url,base,context){
+  if(!url||/^(?:https?:|mailto:|data:|#|tel:)/.test(url))return;
+  const resolved=new URL(url,'https://local.test'+base);let file=path.join('site',decodeURIComponent(resolved.pathname));
+  if(resolved.pathname.endsWith('/'))file=path.join(file,'index.html');
+  if(!fs.existsSync(file)){errors.push(`${context}: missing ${file}`);return;}
+  if(resolved.hash&&file.endsWith('.html')){
+    const {document:d}=parseHTML(fs.readFileSync(file,'utf8'));
+    if(!d.getElementById(decodeURIComponent(resolved.hash.slice(1))))errors.push(`${context}: missing anchor ${resolved.hash}`);
+  }
+  checked++;
+}
+for(const page of manifest.pages)for(const mobile of [false,true]){
+  const route=page.route;const file=path.join('site',mobile?'_mobile':'',route,'index.html');
+  const {document:d}=parseHTML(fs.readFileSync(file,'utf8'));
+  assert(d.querySelector('title')?.textContent,`Title required: ${file}`);
+  assert(d.querySelector('#contact'),`Contact anchor required: ${file}`);
+  for(const el of d.querySelectorAll('[href],[src],[poster]')){
+    for(const attr of ['href','src','poster'])if(el.hasAttribute(attr)){
+      const url=el.getAttribute(attr);
+      if(attr!=='href'&&/^https?:/.test(url))errors.push(`${file}: external ${attr} ${url}`);
+      checkLocal(url,route,file);
+    }
+  }
+  for(const el of d.querySelectorAll('[srcset],[srcSet]'))errors.push(`${file}: unresolved srcset`);
+  for(const s of d.querySelectorAll('script'))if(!/^\/site\.js(?:\?v=[a-f0-9]+)?$/.test(s.getAttribute('src')||''))errors.push(`${file}: unexpected script`);
+  const css=[...d.querySelectorAll('style,[style]')].map(el=>el.tagName==='STYLE'?el.textContent:el.getAttribute('style')).join('\n');
+  for(const match of css.matchAll(/url\(['"]?([^)'"\s]+)['"]?\)/g))checkLocal(match[1],route,file);
+}
+// SIREN is a single responsive page outside the migrated desktop/mobile pairs.
+const sirenRoute='/siren/';
+const sirenFile='site/siren/index.html';
+const siren=parseHTML(fs.readFileSync(sirenFile,'utf8')).document;
+for(const el of siren.querySelectorAll('[href],[src]')){
+  for(const attr of ['href','src'])if(el.hasAttribute(attr))checkLocal(el.getAttribute(attr),sirenRoute,sirenFile);
+}
+assert(siren.querySelector('meta[name="robots"]')?.getAttribute('content').split(/[,\s]+/).includes('noindex'));
+for(const homeFile of ['site/index.html','site/_mobile/index.html']){
+  const home=parseHTML(fs.readFileSync(homeFile,'utf8')).document;
+  assert.equal(home.querySelectorAll('header .ed-links a[href="/siren/"]').length,1,`Missing SIREN navigation entry in ${homeFile}`);
+}
+for(const asset of manifest.assets){
+  const file='site/assets/'+asset.file;assert(fs.statSync(file).size>0,`Empty asset ${file}`);
+  if(file.endsWith('.pdf'))assert(fs.readFileSync(file).subarray(0,4).toString()==='%PDF','Invalid PDF');
+}
+for(const doc of manifest.documents||[]){const file=path.join('site',doc.file);assert(fs.readFileSync(file).subarray(0,4).toString()==='%PDF',`Invalid PDF ${file}`);}
+if(errors.length){console.error(errors.join('\n'));process.exit(1)}
+console.log(`Passed: ${manifest.pages.length} desktop pages, ${manifest.pages.length} mobile layouts, ${manifest.assets.length} assets, ${checked} internal references.`);
+// The migration manifest covers the original routes. Also check managed posts,
+// project details and the independent responsive pages.
+function htmlFiles(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?htmlFiles(path.join(dir,e.name)):e.name.endsWith('.html')?[path.join(dir,e.name)]:[])}
+const all=htmlFiles('site');
+for(const file of all){
+ const d=parseHTML(fs.readFileSync(file,'utf8')).document;
+ const route=file.replace(/^site(?:\/_mobile)?/,'').replace(/index\.html$/,'');
+ for(const s of ['.ed-links','.ed-menu nav']){
+  const nav=[...d.querySelectorAll(s+' a')];
+  assert.deepEqual(nav.map(a=>a.textContent),['Home','About','Research','Publications','Portfolio','SIREN','CV'],file);
+  assert.equal(nav.filter(a=>a.hasAttribute('aria-current')).length,route==='/artwork/'?0:1,file);
+ }
+ assert.equal(d.querySelectorAll('#contact').length,1,file);
+ assert(!d.querySelector('[data-contact-form]'),file);
+ assert(d.querySelector('footer a[href="/artwork/"]')&&d.querySelector('footer [data-current-year]'),file);
+ for(const el of d.querySelectorAll('[href],[src],[poster]'))for(const attr of ['href','src','poster'])if(el.hasAttribute(attr)){
+  const u=el.getAttribute(attr);if(u.startsWith('#')&&u.length>1)assert(d.getElementById(decodeURIComponent(u.slice(1))),file+' '+u);else checkLocal(u,route,file);
+ }
+ if(route==='/')assert.equal(d.querySelectorAll('main > .shore-banner img[src="/assets/paintings/along-the-shore.webp"]').length,1,file);
+ if(route==='/portfolio/')assert.equal(d.querySelectorAll('.ed-keywords').length,6);
+ if(route==='/about/'||route==='/')assert.equal(d.querySelectorAll('.art-cannon-rock').length,route==='/about/'?1:0);
+}
+if(errors.length){console.error(errors.join('\n'));process.exit(1)}
+console.log('Validated shared navigation, footer and file references in '+all.length+' HTML layouts.');

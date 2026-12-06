@@ -3,7 +3,7 @@ name: Deploy personal website
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'content/managed/**', 'website-content-manager.zip', 'scripts/check.mjs', 'scripts/build-managed-content.mjs', 'migration/manifest.json', 'migration-part-*.zip', 'package*.json', '.github/workflows/pages.yml']
+    paths: ['site/**', 'content/managed/**', 'website-content-manager.zip', 'scripts/**', 'migration/manifest.json', 'migration-part-*.zip', 'package*.json', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -33,6 +33,7 @@ jobs:
           fi
       - run: npm ci --ignore-scripts
       - run: node scripts/build-managed-content.mjs
+      - run: node scripts/version-assets.mjs
       - run: npm run check
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

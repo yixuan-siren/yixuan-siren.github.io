@@ -1,0 +1,56 @@
+// The managed-content build calls this last so generated pages share the same navigation.
+import fs from 'node:fs';
+import path from 'node:path';
+const home=JSON.parse(fs.readFileSync('content/home.json','utf8'));
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+const menu=[['Home','/'],['About','/about/'],['Research','/research-blog/'],['Publications','/publications/'],['Portfolio','/portfolio/'],['SIREN','/siren/'],['CV','/documents/Yixuan-Song-CV.pdf']];
+function shell(route,art){
+ const active=route.startsWith('/post/')?'/research-blog/':route.startsWith('/portfolio-collections/')?'/portfolio/':route.startsWith('/research-blog/')?'/research-blog/':route;
+ const links=menu.map(([label,url])=>`<a href="${url}"${active===url?' aria-current="page"':''}${label==='CV'?' class="nav-cv" aria-label="CV (PDF)"':''}>${label}</a>`).join('');
+ const header=`<header id="SITE_HEADER" class="ed-header${art?' over-art':''}"><div class="ed-nav-inner"><a class="ed-name" href="/">Yixuan Song<span>, Ph.D.</span></a><nav class="ed-links" aria-label="Main navigation">${links}</nav><details class="ed-menu"><summary>Menu</summary><nav aria-label="Mobile navigation">${links}</nav></details></div></header>`;
+ const profiles=[...home.profiles,{label:'GitHub',url:'https://github.com/EE-Shuan-Song'},{label:'Weibo',url:'https://weibo.com/u/2009934663'}];
+ const footer=`<footer id="SITE_FOOTER" class="ed-footer"><div id="contact" class="ed-foot-inner"><div><p class="ed-signature">Yixuan Song</p><p>Graduate School of Oceanography<br>University of Rhode Island</p></div><div class="ed-contact"><a href="mailto:${esc(home.contactEmail)}">${esc(home.contactEmail)}</a><div class="ed-profiles">${profiles.map(x=>`<a href="${esc(x.url)}">${esc(x.label)}</a>`).join('')}</div></div><div class="ed-colophon"><span>© <time data-current-year>${new Date().getFullYear()}</time> Yixuan Song</span><a href="/artwork/">Artwork &amp; Credits</a></div></div></footer>`;
+ return {header,footer};
+}
+const keywords={
+ 'gelcam':['Sediment traps','Time-lapse imaging','Carbon flux'],
+ 'minion':['Lagrangian floats','Autonomous observation','Particle imaging'],
+ 'project-title-1':['North Atlantic','Instrument deployment','Particle breakup'],
+ 'project-title-3':['Marine aggregates','Oscillating flow','High-speed imaging'],
+ 'project-title-5':['Lake Tahoe','Field sampling','Particle fragmentation'],
+ 'project-title-6':['Oscillatory flow','Analytical solution','Particle image velocimetry']
+};
+const focus=[['Ocean Instrumentation','Autonomous observing systems and underwater sensing.'],['Particle Dynamics','Experiments on particle deformation, breakup, and settling.'],['Ocean Processes','Particle transport, episodic export, and ocean carbon cycling.']];
+const files=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):e.name.endsWith('.html')?[path.join(dir,e.name)]:[]);
+for(const file of files('site')){
+ const route=file.replace(/^site(?:\/_mobile)?/,'').replace(/index\.html$/,'');
+ let s=fs.readFileSync(file,'utf8');const before=s;
+ const paint=['/','/siren/','/about/','/publications/','/portfolio/','/research-blog/'].includes(route);
+ const {header,footer}=shell(route,paint);
+ // Match only the website header/footer. Posts also contain article-level headers.
+ s=s.replace(/<header\b(?=[^>]*\bid="SITE_HEADER")[^>]*>[\s\S]*?<\/header>/,()=>header)
+    .replace(/<footer\b(?=[^>]*\bid="SITE_FOOTER")[^>]*>[\s\S]*?<\/footer>/,()=>footer);
+ if(['/siren/','/artwork/'].includes(route)&&!s.includes('class="ed-nav-inner"'))s=s.replace(/<header\b[^>]*>[\s\S]*?<\/header>/,()=>header).replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/,()=>footer);
+ if(!s.includes('href="/editorial.css'))s=s.replace('</head>','<link rel="stylesheet" href="/editorial.css"></head>');
+ s=s.replace('<div id="contact"></div>',''); // legacy mid-page duplicate anchor
+ if(['/siren/','/artwork/'].includes(route)&&!s.includes('src="/site.js'))s=s.replace('</head>','<script src="/site.js" defer></script></head>');
+ if(route==='/siren/'){
+  if(!s.includes('class="proposal-note"'))s=s.replace('<h1 id="siren-title">','<p class="proposal-note"><img src="./mark.svg" alt="">Proposed laboratory</p><h1 id="siren-title">');
+ }
+ if(route==='/'){
+  if(!s.includes('class="shore-banner"'))s=s.replace(/<main\b[^>]*\bid="PAGES_CONTAINER"[^>]*>/,m=>m+'<figure class="shore-banner"><img src="/assets/paintings/along-the-shore.webp" width="1080" height="593" fetchpriority="high" alt="Light passes through a breaking wave below a bright opening in the clouds."><figcaption>William Trost Richards, <cite>Along the Shore</cite> (1903). <a href="https://crystalbridges.org/artworks/2009-1">Crystal Bridges Museum of American Art</a>. <a href="/artwork/#along-the-shore">Image credits</a></figcaption></figure>');
+  s=s.replace('>Yixuan Song, PhD<','>Yixuan Song, Ph.D.<');
+  if(!s.includes('class="ed-affiliation"'))s=s.replace(/(>Postdoctoral Research Fellow<\/span><\/span><\/p>)/,'$1<p class="ed-affiliation">Graduate School of Oceanography<br>University of Rhode Island</p>');
+  if(!s.includes('class="ed-focus"'))s=s.replace(/(<div id="comp-kgrz2xr0"[^>]*>[\s\S]*?<\/p>)/,m=>m+'<dl class="ed-focus">'+focus.map(([n,t])=>`<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')+'</dl>');
+ }
+ if(route==='/portfolio/'){
+  // Leave gallery link wrappers and the managed-content insertion markers untouched.
+  s=s.replace(/<a\b[^>]*href="\/portfolio-collections\/my-portfolio\/([^/"]+)\/"[^>]*>\s*<div class="gallery-item-container[^>]*>/g,(m,slug,offset)=>{
+   if(!keywords[slug]||s.slice(offset+m.length).startsWith('<span class="ed-keywords"'))return m;
+   const id='keywords-'+slug;
+   return m.replace('<a ','<a aria-describedby="'+id+'" ').replace(/( aria-describedby="[^"]*"){2}/,' aria-describedby="'+id+'"')+`<span class="ed-keywords" id="${id}">${keywords[slug].map(esc).join(' · ')}</span>`;
+  });
+ }
+ if(!s.includes('data-current-year')||!s.includes('class="ed-nav-inner"'))throw Error('Unrecognized layout '+file);
+ if(s!==before)fs.writeFileSync(file,s);
+}
