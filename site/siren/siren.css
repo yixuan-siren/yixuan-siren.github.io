@@ -62,3 +62,21 @@ body>header{position:absolute;inset:0 0 auto;z-index:2;background:linear-gradien
 header .mast{min-height:48px;border-bottom:0;padding-bottom:8px}
 header .mast span{color:#f0f6f3}
 .sky-title{top:max(52px,12%)}
+
+/* Bilingual closing reflection. Its reading order is also its mobile order. */
+@font-face{font-family:"Epilogue Source Serif";src:url("/assets/fonts/editorial/source-serif-4.woff2") format("woff2");font-style:normal;font-weight:200 900;font-display:swap}
+.siren-epilogue{--song:"Noto Serif SC","Songti SC","STSong","SimSun",serif;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-areas:"opening art" "prose art";gap:22px clamp(30px,5vw,72px);padding-block:clamp(32px,5vw,72px);border-top:1px solid var(--ed-line);color:var(--ed-ink)}
+.epilogue-opening{grid-area:opening}.epilogue-prose{grid-area:prose}.epilogue-art{grid-area:art;align-self:center;margin:0}
+body main .siren-epilogue :is(h2,p,span):lang(zh){font-family:var(--song)!important}
+.siren-epilogue h2{font-size:clamp(32px,3vw,40px);font-weight:500;letter-spacing:.12em;line-height:1.25;color:var(--ed-ocean)}
+body main .siren-epilogue .epilogue-subtitle{font:400 15px/1.5 "Epilogue Source Serif",Georgia,serif!important;color:var(--ed-muted);margin-top:4px}
+.epilogue-verse{margin-top:24px;max-width:55ch}
+.epilogue-line{font-size:clamp(20px,1.8vw,24px);line-height:1.55}
+.epilogue-rendering{margin-top:14px;font-size:17px;line-height:1.55}
+.epilogue-attribution,.epilogue-art figcaption{font-size:12.5px;line-height:1.55;color:var(--ed-muted)}
+.epilogue-attribution{margin-top:3px}
+.epilogue-prose{max-width:64ch;font-size:15.5px;line-height:1.65}
+.epilogue-prose div:lang(zh){line-height:1.8}.epilogue-prose p+p{margin-top:.45em}.epilogue-prose div+div{margin-top:1em}
+.epilogue-art img{display:block;width:100%;height:auto}.epilogue-art figcaption{margin-top:10px}.epilogue-art figcaption span{display:block}
+.epilogue-art a{display:inline-block;margin-top:3px;text-decoration:underline}
+@media(max-width:760px){.siren-epilogue{grid-template-columns:minmax(0,1fr);grid-template-areas:"opening" "art" "prose";gap:24px}.epilogue-art{width:100%;max-width:560px}}
