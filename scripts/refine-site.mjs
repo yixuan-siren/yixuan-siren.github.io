@@ -44,6 +44,10 @@ for(const file of files('site')){
   if(!s.includes('class="ed-focus"'))s=s.replace(/(<div id="comp-kgrz2xr0"[^>]*>[\s\S]*?<\/p>)/,m=>m+'<dl class="ed-focus">'+focus.map(([n,t])=>`<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')+'</dl>');
  }
  if(route==='/portfolio/'){
+  const intro='<p class="portfolio-intro">I study how particles move through water, from experiments in an oscillating tank to observations with cameras and drifting floats at sea.</p>';
+  // Replace the migrated welcome paragraph on both layouts when building from the archived source.
+  s=s.replace(/<div id="[^"]*_comp-l2ra0yve"[^>]*>\s*<p\b[^>]*><span[^>]*>Welcome to my portfolio\.[^<]*<\/span><\/p><\/div>|<p class="portfolio-intro">[^<]*<\/p>/,()=>intro);
+
   // Leave gallery link wrappers and the managed-content insertion markers untouched.
   s=s.replace(/<a\b[^>]*href="\/portfolio-collections\/my-portfolio\/([^/"]+)\/"[^>]*>\s*<div class="gallery-item-container[^>]*>/g,(m,slug,offset)=>{
    if(!keywords[slug]||s.slice(offset+m.length).startsWith('<span class="ed-keywords"'))return m;

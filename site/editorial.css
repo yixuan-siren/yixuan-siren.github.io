@@ -113,3 +113,6 @@ body[data-variant="mobile"] [data-mesh-id="comp-ki8y9z7finlineContent-gridContai
 .shore-banner figcaption{padding:5px max(18px,calc((100% - 1160px)/2));color:#c0ccd0;font:400 10.5px/1.45 var(--ed-sans);text-align:right}
 .shore-banner a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:767px){.shore-banner>img{height:auto}.shore-banner figcaption{text-align:left;padding:5px 16px}}
+/* Align the portfolio introduction with the first column of project images. */
+body[data-page="portfolio"] main .portfolio-intro{grid-area:1/1/2/3;justify-self:start;position:relative;max-width:64ch;margin:0;padding-top:clamp(22px,3vw,40px);font:400 clamp(16px,1.4vw,18px)/1.65 var(--ed-sans);color:var(--ed-ink);text-align:left}
+body[data-page="portfolio"] #PAGES_CONTAINER [id$="_comp-kzvf2u5b"] > [id$="_comp-l61z6xb0"]{margin-top:22px}
