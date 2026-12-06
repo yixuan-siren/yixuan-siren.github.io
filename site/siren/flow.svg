@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 178" fill="none">
+  <defs>
+    <marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="m1 1 5 2.5L1 6" stroke="#4c7870" stroke-width="1.1"/></marker>
+    <g id="grain" fill="#d6b588" stroke="#785a38" stroke-width="1.5">
+      <path d="M-17-4q-3-8 6-10 6-8 13-3 9-3 11 5 10 4 6 12 4 8-6 11-8 7-15 2-9 2-11-6-9-3-4-11z"/>
+      <path d="m-11-5 6 3m6-9 3 4m1 11 5-2m-15 3 3-1" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g font-family="monospace" font-size="12" letter-spacing="1" fill="#345650"><text x="5" y="15">CONTROLLED FLOW</text><text x="475" y="15" text-anchor="end">CONCEPT / 01</text></g>
+  <g stroke="#70998d" stroke-width="1.7" marker-end="url(#tip)" stroke-linecap="round">
+    <path d="M10 69q37 4 73-7t69-6"/><path d="M10 88q44 3 63-3"/><path d="M10 106q33-5 67 5t73 5"/>
+  </g>
+  <use href="#grain" transform="translate(109 87) scale(1.28)"/>
+  <g stroke="#4c7870" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#tip)"><path d="M153 87h51q32 0 43-13l21-17"/><path d="M204 87q32 0 43 13l21 17"/></g>
+  <use href="#grain" transform="translate(304 56) rotate(-15) scale(1.35 .67)"/>
+  <use href="#grain" transform="translate(296 120) scale(.57)"/><use href="#grain" transform="translate(319 114) rotate(45) scale(.37)"/><use href="#grain" transform="translate(311 135) scale(.26)"/>
+  <g fill="#203e38" font-family="sans-serif" font-size="15"><text x="109" y="159" text-anchor="middle">Marine aggregate</text><text x="349" y="61">Deformation</text><text x="349" y="125">Breakup</text></g>
+</svg>
