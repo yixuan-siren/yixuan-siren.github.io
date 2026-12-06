@@ -10,14 +10,20 @@
   <link rel="stylesheet" href="./siren.css">
 </head>
 <body>
-  <header><div class="wrap mast"><a href="/">← Yixuan Song</a><span>Proposed laboratory</span></div></header>
+  <header><div class="wrap mast"><a href="/">← Yixuan Song</a><span class="lab-status"><img src="./mark.svg" width="32" height="30" alt="">Proposed laboratory</span></div></header>
   <main>
     <section class="hero" aria-labelledby="siren-title">
-      <div class="wrap">
-        <div class="lockup">
-          <img src="./mark.svg" width="76" height="72" alt="">
-          <div><h1 id="siren-title">SIREN</h1><p>Ocean Lab</p></div>
+      <figure class="monk">
+        <div class="monk-canvas">
+          <img class="monk-painting" src="/assets/paintings/monk-by-the-sea.webp" width="1920" height="1222" fetchpriority="high" alt="A lone monk stands on a low shore beneath a wide expanse of cloud and a dark band of sea.">
+          <div class="sky-title">
+            <h1 id="siren-title">SIREN <span>Ocean Lab</span></h1>
+            <p>The ocean is calling. We are listening.</p>
+          </div>
         </div>
+        <figcaption>Caspar David Friedrich, <cite>The Monk by the Sea</cite> (1808–1810). Alte Nationalgalerie, Berlin. <a href="https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Der_M%C3%B6nch_am_Meer_-_Google_Art_Project.jpg">Image source · Wikimedia Commons</a></figcaption>
+      </figure>
+      <div class="wrap">
         <fieldset class="picker">
           <legend class="visually-hidden">Choose a proposed expansion of SIREN</legend>
           <input class="visually-hidden" type="radio" name="expansion" id="name-a" aria-controls="expansions" checked>
@@ -37,9 +43,13 @@
         </fieldset>
       </div>
     </section>
-    <section class="story" aria-labelledby="ocean-call">
+    <section id="behind-the-name" class="story" aria-labelledby="ocean-call">
       <div class="wrap story-inner">
-        <div class="call"><p class="label">A possible tagline</p><h2 id="ocean-call">The ocean is calling.<br>We are listening.</h2></div>
+        <div class="call"><h2 id="ocean-call">Behind the name</h2><p class="tag-note">The name and tagline are still proposals for a future lab.</p></div>
+        <figure class="story-drawing">
+          <img src="/assets/paintings/odysseus-and-the-sirens.webp" width="800" height="607" loading="lazy" alt="Brown ink drawing of Odysseus’s ship approaching a group of Sirens beside a rocky shore.">
+          <figcaption>Stradanus, <cite>Odysseus and the Sirens</cite>, ca. 1600. <a href="https://www.si.edu/object/odysseus-and-sirens:chndm_1901-39-2657">Cooper Hewitt, Smithsonian Design Museum</a>.</figcaption>
+        </figure>
         <div class="meanings">
           <p><strong>The call.</strong> In Homer’s <cite>Odyssey</cite>, the <a href="https://www.metmuseum.org/exhibitions/listings/2018/dangerous-beauty/exhibition-gallery">Sirens</a> draw sailors toward them with their song. For this proposed lab, the name evokes the pull of the sea and curiosity about what happens beneath its surface.</p>
           <p><strong>The signal.</strong> A siren also makes a sound that carries. At sea, acoustic signals help us locate a submerged float. Cameras show us fragile particles as they sink. A network of autonomous instruments could follow these changes across a wider stretch of ocean.</p>
