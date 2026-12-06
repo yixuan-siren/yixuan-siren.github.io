@@ -131,7 +131,16 @@ body[data-page="portfolio"] #PAGES_CONTAINER [id$="_comp-kzvf2u5b"] > [id$="_com
 .ed-nav-inner,.ed-foot-inner{width:min(calc(100% - 2 * var(--ed-gutter)),1160px)}
 body main :is(h1,h2,h3){text-wrap:balance}
 body main :is(a,summary,button,input):focus-visible{outline:2px solid currentColor;outline-offset:3px}
-body main :is(.homer-banner,.sea-masthead,.monk,.shore-banner) figcaption{padding:5px var(--ed-gutter);line-height:1.45;font-size:10.5px}
+body main .monk figcaption{padding:5px var(--ed-gutter);line-height:1.45;font-size:10.5px}
+/* Keep the painting credit aligned with the page gutter on every migrated layout. */
+body[data-variant] main :is(.shore-banner,.homer-banner,.sea-masthead)>figcaption{
+  box-sizing:border-box;margin:0;padding:5px var(--ed-gutter);
+  text-align:right;color:#c0ccd0;background:#16333f;font:400 10.5px/1.45 var(--ed-sans);
+}
+body[data-variant] main :is(.shore-banner,.homer-banner,.sea-masthead)>figcaption a{
+  display:inline;margin:0;color:inherit;text-decoration:underline;text-underline-offset:2px;
+}
+@media(max-width:767px){body[data-variant] main :is(.shore-banner,.homer-banner,.sea-masthead)>figcaption{text-align:left}}
 body main .homer-canvas h1,body[data-page="research-blog"] #comp-kgtb3g7i .sea-panel h1{
   inset:auto var(--ed-gutter) 20px auto;margin:0;padding:0;max-width:calc(100% - 2 * var(--ed-gutter));
   background:transparent;color:#fff;font:600 var(--ed-display)/1.12 var(--ed-heading);letter-spacing:-.035em;text-shadow:0 1px 5px #102734,0 2px 15px #102734;
