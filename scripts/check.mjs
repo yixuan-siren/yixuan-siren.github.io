@@ -71,12 +71,25 @@ for(const file of all){
   const u=el.getAttribute(attr);if(u.startsWith('#')&&u.length>1)assert(d.getElementById(decodeURIComponent(u.slice(1))),file+' '+u);else checkLocal(u,route,file);
  }
  if(route==='/')assert.equal(d.querySelectorAll('main > .shore-banner img[src="/assets/paintings/along-the-shore.webp"]').length,1,file);
- if(route==='/research-blog/'){
+ if(route.startsWith('/research-blog/')){
   const archive=d.querySelector('main > .research-archive');
   assert(archive && d.querySelector('main > .sea-masthead h1'),file);
   assert.equal(archive.querySelectorAll('input[type="search"][aria-label]').length,1,file);
   assert.equal(archive.querySelectorAll('[data-blog-filter]').length,5,file);
-  assert(archive.querySelector('details > .blog-photo-gallery .blog-photo-strip img'),file);
+  assert(archive.querySelector('details[open] > .blog-photo-gallery .blog-photo-strip img'),file);
+  const categoryRoute=route.match(/^\/research-blog\/(categories|tags)\/([^/]+)\/$/);
+  for(const a of archive.querySelectorAll('[data-blog-filter]'))assert.equal(a.getAttribute('href'),a.dataset.blogFilter==='all'?'/research-blog/':'/research-blog/categories/'+a.dataset.blogFilter+'/',file);
+  if(categoryRoute){
+   assert.equal(d.querySelector('link[rel=canonical]').getAttribute('href'),'https://yixuan-siren.github.io'+route,file);
+   assert.equal(archive.dataset.archiveSlug,categoryRoute[2],file);
+   assert(archive.querySelector('.archive-context h2'),file);
+   if(categoryRoute[1]==='categories'){
+    const index=parseHTML(fs.readFileSync(path.resolve(path.dirname(file),'../../index.html'),'utf8')).document;
+    const urls=(root,sel)=>[...root.querySelectorAll(sel)].map(n=>n.getAttribute('href'));
+    assert.deepEqual(urls(archive,'.blog-directory-card>a'),urls(index,'.blog-directory-card[data-blog-category="'+categoryRoute[2]+'"]>a'),file);
+    assert.equal(archive.querySelector('[data-blog-filter][aria-current]').dataset.blogFilter,categoryRoute[2],file);
+   }
+  }
   const posts=[...archive.querySelectorAll('.blog-directory-card')];
   const links=posts.map(n=>n.querySelector('a')?.getAttribute('href'));
   assert(posts.length>0 && posts.every(n=>n.querySelector('h2')&&n.querySelector('.blog-directory-year')),file);

@@ -55,7 +55,7 @@ for(const file of files('site')){
    const compact=normalized.replace(/^([A-Za-z]+)(?= \d{1,2},)/,month=>month.slice(0,3));
    return open+compact+(note?' <small class="archive-status">· '+note+'</small>':'')+close;
   });
-  const archive='<section class="research-archive" aria-label="Research updates"><div class="archive-tools">'+categories+'<input class="local-search" type="search" aria-label="Search updates" placeholder="Search updates"></div><details class="archive-photos"><summary>Field and lab photos</summary>'+gallery+'</details>'+directory+'<p class="archive-empty" role="status" hidden>No updates match your search.</p></section>';
+  const archive='<section class="research-archive" aria-label="Research updates"><div class="archive-tools">'+categories+'<input class="local-search" type="search" aria-label="Search updates" placeholder="Search updates"></div><details class="archive-photos" open><summary>Field and lab photos</summary>'+gallery+'</details>'+directory+'<p class="archive-empty" role="status" hidden>No updates match your search.</p></section>';
   s=s.replace(/(<main\b[^>]*>)[\s\S]*?<\/main>/,(_m,opening)=>opening+banner+archive+'</main>');
  }
  if(route.startsWith('/portfolio-collections/'))s=s.replace(/(<p class="project-collaborators") style="[^"]*"/g,'$1');
@@ -71,6 +71,42 @@ for(const file of files('site')){
    return m.replace('<a ','<a aria-describedby="'+id+'" ').replace(/( aria-describedby="[^"]*"){2}/,' aria-describedby="'+id+'"')+`<span class="ed-keywords" id="${id}">${keywords[slug].map(esc).join(' · ')}</span>`;
   });
  }
+ s=s.replace(/href="\/research-blog\/\?category=(research|firmware|fun|others)"/g,'href="/research-blog/categories/$1/"');
  if(!s.includes('data-current-year')||!s.includes('class="ed-nav-inner"'))throw Error('Unrecognized layout '+file);
  if(s!==before)fs.writeFileSync(file,s);
+}
+
+// Render addressable archives from the same finished index, including without JavaScript.
+for (const root of ['site','site/_mobile']) {
+ const index=fs.readFileSync(root+'/research-blog/index.html','utf8');
+ const d=parseHTML(index).document;
+ const cards=[...d.querySelectorAll('.blog-directory-card')];
+ const categories=[...d.querySelectorAll('[data-blog-filter]')].filter(n=>n.dataset.blogFilter!=='all');
+ const collections=categories.map(n=>({slug:n.dataset.blogFilter,label:n.textContent,group:'categories',cards:cards.filter(c=>c.dataset.blogCategory===n.dataset.blogFilter)}));
+ const tags=new Map();
+ for(const card of cards){
+  const route=card.querySelector('a').getAttribute('href');
+  const article=parseHTML(fs.readFileSync(path.join(root,route,'index.html'),'utf8')).document;
+  for(const a of article.querySelectorAll('main a[href^="/research-blog/tags/"]')){
+   const slug=a.getAttribute('href').split('/')[3],label=a.textContent.trim();
+   if(!slug||!label)continue;
+   if(!tags.has(slug))tags.set(slug,{slug,label,group:'tags',cards:[]});
+   if(!tags.get(slug).cards.includes(card))tags.get(slug).cards.push(card);
+  }
+ }
+ for(const {group,slug,label,cards:items} of [...collections,...tags.values()]){
+  const route='/research-blog/'+group+'/'+slug+'/';
+  const nav=d.querySelector('.blog-category-nav').cloneNode(true);
+  for(const link of nav.querySelectorAll('[data-blog-filter]')){
+   link.removeAttribute('aria-current');
+   if(group==='categories'&&link.dataset.blogFilter===slug)link.setAttribute('aria-current','page');
+  }
+  const title=esc(label),context='<div class="archive-context"><h2>'+title+'</h2><span>'+items.length+' '+(items.length===1?'post':'posts')+'</span></div>';
+  const page=index.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+title+' | Research &amp; Updates | Yixuan Song</title>')
+   .replace(/(<link\b[^>]*href="https:\/\/yixuan-siren\.github\.io)\/research-blog\/("[^>]*rel="canonical")/,'$1'+route+'$2')
+   .replace(d.querySelector('.blog-category-nav').outerHTML,()=>nav.outerHTML)
+   .replace('<section class="research-archive"', '<section data-archive-view="'+group+'" data-archive-slug="'+slug+'" class="research-archive"')
+   .replace(d.querySelector('.blog-directory').outerHTML,()=>context+'<div class="blog-directory">'+items.map(c=>c.outerHTML).join('')+'</div>');
+  const folder=path.join(root,route);fs.mkdirSync(folder,{recursive:true});fs.writeFileSync(path.join(folder,'index.html'),page);
+ }
 }

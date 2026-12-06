@@ -199,3 +199,6 @@ body[data-page="research-blog"] #comp-kgtb3g7i.sea-masthead{width:100%;margin:0;
 body[data-page^="project-"] main .wixui-rich-text h1{font:600 var(--ed-section-title)/1.16 var(--ed-heading)!important;letter-spacing:-.035em}
 body main .project-collaborators{font:500 var(--ed-small)/1.6 var(--ed-sans);margin:8px 0 12px;color:var(--ed-muted)}
 body[data-page^="project-"] main :is(.cruise-description,.tank-description),body main p[data-ricos-paragraph]{font-size:var(--ed-body);line-height:1.68}
+.archive-context{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:24px 0 12px}
+.archive-context h2{margin:0;color:var(--ed-ocean);font:600 var(--ed-subtitle)/1.25 var(--ed-heading);letter-spacing:-.02em}
+.archive-context span{color:var(--ed-muted);font:400 var(--ed-small)/1.5 var(--ed-sans)}

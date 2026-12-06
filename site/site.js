@@ -1,5 +1,11 @@
 // All interactions run locally; there are no Wix runtime or analytics requests.
 (async()=>{
+const archiveURL=new URL(location.href);
+const category=archiveURL.searchParams.get('category');
+if(archiveURL.pathname==='/research-blog/'&&['research','firmware','fun','others'].includes(category)){
+  archiveURL.pathname+='categories/'+category+'/';archiveURL.searchParams.delete('category');
+  location.replace(archiveURL.href);return;
+}
 if(matchMedia('(max-width: 767px)').matches&&document.body.dataset.variant==='desktop'){
   try{
     const response=await fetch('/_mobile'+location.pathname+(location.pathname.endsWith('/')?'index.html':'/index.html'),{cache:'no-cache'});
@@ -83,8 +89,8 @@ if(photoStrip){
   updatePhotoControls();
 }
 // Filter directory cards by category, and combine the filter with search.
-const blogCategory=new URLSearchParams(location.search).get('category')||'all';
-const selectedCategory=['research','firmware','fun','others'].includes(blogCategory)?blogCategory:'all';
+const archiveView=document.querySelector('.research-archive');
+const selectedCategory=archiveView?.dataset.archiveView==='categories'?archiveView.dataset.archiveSlug:'all';
 const archiveSearch=document.querySelector('.research-archive .local-search');
 const applyBlogFilters=()=>{
   const q=(document.querySelector('.local-search')?.value||'').trim().toLowerCase();
@@ -97,7 +103,7 @@ const applyBlogFilters=()=>{
 };
 archiveSearch?.addEventListener('input',applyBlogFilters);
 if(archiveSearch&&new URLSearchParams(location.search).has('search'))archiveSearch.focus();
-document.querySelectorAll('[data-blog-filter]').forEach(link=>{if(link.dataset.blogFilter===selectedCategory)link.setAttribute('aria-current','page')});
+document.querySelectorAll('[data-blog-filter]').forEach(link=>{if(archiveView?.dataset.archiveView!=='tags'&&link.dataset.blogFilter===selectedCategory)link.setAttribute('aria-current','page')});
 applyBlogFilters();
 // Search filters visible posts in the directory.
 function openSearch(anchor){
