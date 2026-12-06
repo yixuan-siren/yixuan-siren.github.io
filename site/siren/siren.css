@@ -57,3 +57,8 @@ header,.hero,footer{background:var(--dark);color:var(--paper)}
   .brace{font-size:.58rem;margin-inline:2px}.picker{padding-top:16px}.hero .wrap{width:calc(100% - 24px)}
 }
 @media(max-width:365px){.mast span{font-size:.65rem}.related .label{flex-basis:100%}}
+/* Float the lab's compact return link and status over the sky. */
+body>header{position:absolute;inset:0 0 auto;z-index:2;background:linear-gradient(to bottom,#081f29dc,#081f29a8 55%,transparent)}
+header .mast{min-height:48px;border-bottom:0;padding-bottom:8px}
+header .mast span{color:#f0f6f3}
+.sky-title{top:max(52px,12%)}
