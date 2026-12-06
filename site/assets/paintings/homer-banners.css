@@ -1,0 +1,18 @@
+.homer-banner{width:100%;margin:0;background:#102732}
+.homer-canvas{position:relative;height:clamp(260px,28vw,435px);overflow:hidden}
+.homer-canvas img{display:block;width:100%;height:100%;object-fit:cover}
+.art-cannon-rock img{object-position:50% 49%}
+.art-northeaster img{object-position:50% 24%}
+.art-breezing-up img{object-position:50% 59%}
+.homer-canvas h1{position:absolute;top:9%;right:max(4%,calc((100% - 1100px)/2));margin:0;color:white;text-shadow:0 1px 5px #1e2b36,0 0 16px #1e2b3680;font:500 clamp(2.2rem,4vw,3.4rem)/1.14 Georgia,serif;letter-spacing:-.025em}
+.homer-banner figcaption{padding:5px max(15px,calc((100% - 1100px)/2));color:#a1b4b8;font:400 10.5px/1.45 system-ui,sans-serif;text-align:right}
+.homer-banner figcaption a{color:inherit;text-decoration:underline;text-underline-offset:.18em}
+body[data-page="publications"] .publications-page{padding-top:30px}
+.publications-intro{justify-content:flex-end}
+body[data-page="portfolio"] [id$="_comp-l1ovutjy"]{display:none}
+body[data-variant="mobile"] .homer-canvas{height:190px}
+body[data-variant="mobile"] .homer-canvas h1{font-size:27px;right:12px;top:12px}
+body[data-variant="mobile"] .homer-banner figcaption{padding:5px 12px;text-align:left;font-size:11px}
+/* The original home composition pulls its hero upward. Keep the credit clickable above it. */
+.art-cannon-rock{position:relative;z-index:1}
+.art-cannon-rock img{object-position:50% 40%}
