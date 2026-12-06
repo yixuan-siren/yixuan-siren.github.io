@@ -70,7 +70,12 @@ for(const file of all){
  for(const el of d.querySelectorAll('[href],[src],[poster]'))for(const attr of ['href','src','poster'])if(el.hasAttribute(attr)){
   const u=el.getAttribute(attr);if(u.startsWith('#')&&u.length>1)assert(d.getElementById(decodeURIComponent(u.slice(1))),file+' '+u);else checkLocal(u,route,file);
  }
- if(route==='/')assert.equal(d.querySelectorAll('main > .shore-banner img[src="/assets/paintings/along-the-shore.webp"]').length,1,file);
+ if(route==='/')assert.equal(d.querySelectorAll('main > .shore-banner img[src="/assets/paintings/northeaster.webp"]').length,1,file);
+ if(route==='/publications/')assert.equal(d.querySelectorAll('main > .art-along-the-shore img[src="/assets/paintings/along-the-shore.webp"]').length,1,file);
+ if(route==='/artwork/'){
+  const destination=src=>d.querySelector('img[src$="/'+src+'.webp"]').closest('article').querySelector('.ed-kicker').getAttribute('href');
+  assert.equal(destination('northeaster'),'/');assert.equal(destination('along-the-shore'),'/publications/');
+ }
  if(route.startsWith('/research-blog/')){
   const archive=d.querySelector('main > .research-archive');
   assert(archive && d.querySelector('main > .sea-masthead h1'),file);

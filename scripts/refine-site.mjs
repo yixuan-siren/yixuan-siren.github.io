@@ -39,7 +39,9 @@ for(const file of files('site')){
   if(!s.includes('class="proposal-note"'))s=s.replace('<h1 id="siren-title">','<p class="proposal-note"><img src="./mark.svg" alt="">Proposed laboratory</p><h1 id="siren-title">');
  }
  if(route==='/'){
-  if(!s.includes('class="shore-banner"'))s=s.replace(/<main\b[^>]*\bid="PAGES_CONTAINER"[^>]*>/,m=>m+'<figure class="shore-banner"><img src="/assets/paintings/along-the-shore.webp" width="1080" height="593" fetchpriority="high" alt="Light passes through a breaking wave below a bright opening in the clouds."><figcaption>William Trost Richards, <cite>Along the Shore</cite> (1903). <a href="https://crystalbridges.org/artworks/2009-1">Crystal Bridges Museum of American Art</a>. <a href="/artwork/#along-the-shore">Image credits</a></figcaption></figure>');
+  const banner="<figure class=\"shore-banner\"><img src=\"/assets/paintings/northeaster.webp\" width=\"1920\" height=\"1316\" alt=\"White spray rises where blue-green waves break against dark rocks.\" fetchpriority=\"high\"><figcaption>Winslow Homer, <cite>Northeaster</cite> (1895, reworked by 1901). The Metropolitan Museum of Art, New York. <a href=\"https://www.metmuseum.org/art/collection/search/11130\">Image source · The Met</a></figcaption></figure>";
+  if(s.includes('class="shore-banner"'))s=s.replace(/<figure class="shore-banner">[\s\S]*?<\/figure>/,()=>banner);
+  else s=s.replace(/<main\b[^>]*\bid="PAGES_CONTAINER"[^>]*>/,m=>m+banner);
   s=s.replace('>Yixuan Song, PhD<','>Yixuan Song, Ph.D.<');
   if(!s.includes('class="ed-affiliation"'))s=s.replace(/(>Postdoctoral Research Fellow<\/span><\/span><\/p>)/,'$1<p class="ed-affiliation">Graduate School of Oceanography<br>University of Rhode Island</p>');
   if(!s.includes('class="ed-focus"'))s=s.replace(/(<div id="comp-kgrz2xr0"[^>]*>[\s\S]*?<\/p>)/,m=>m+'<dl class="ed-focus">'+focus.map(([n,t])=>`<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')+'</dl>');

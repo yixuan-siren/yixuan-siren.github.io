@@ -25,7 +25,7 @@ const manuscripts=data.manuscripts.map(p=>`<article class="publication-entry man
 for(const mobile of [false,true]){
   const file=path.join('site',mobile?'_mobile':'','publications/index.html');
   const {document:d}=parseHTML(fs.readFileSync(file,'utf8'));
-  const masthead=d.querySelector('.art-northeaster')?.outerHTML||'';
+  const masthead=d.querySelector('main > .homer-banner')?.outerHTML||'';
   d.querySelector('#PAGES_CONTAINER').innerHTML=`${masthead}<section class="publications-page"><div class="publications-intro">${masthead?'':'<h1>Publications</h1>'}<a class="cv-download" href="${cv}" target="_blank" rel="noopener">Download CV (PDF)</a></div><p class="publications-subtitle">Journal articles and conference papers</p>${published}<section class="manuscripts-section" aria-labelledby="manuscripts-heading"><h2 id="manuscripts-heading">Preprints and manuscripts</h2>${manuscripts}</section></section>`;
   d.title='Publications | Yixuan Song';
   fs.writeFileSync(file,'<!doctype html>\n'+serialize(d));

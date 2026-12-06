@@ -202,3 +202,12 @@ body[data-page^="project-"] main :is(.cruise-description,.tank-description),body
 .archive-context{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:24px 0 12px}
 .archive-context h2{margin:0;color:var(--ed-ocean);font:600 var(--ed-subtitle)/1.25 var(--ed-heading);letter-spacing:-.02em}
 .archive-context span{color:var(--ed-muted);font:400 var(--ed-small)/1.5 var(--ed-sans)}
+
+/* One full-width painting frame for the main site. SIREN has its own composition. */
+body[data-variant] main :is(.shore-banner>img,.homer-canvas,.sea-panel){
+  box-sizing:border-box;display:block;width:100%;height:clamp(230px,23vw,300px);
+}
+body[data-variant] main :is(.homer-canvas,.sea-panel)>img{display:block;width:100%;height:100%;object-fit:cover}
+body[data-variant] .shore-banner>img{object-fit:cover;object-position:50% 46%}
+body[data-variant] .art-along-the-shore img{object-position:50% 55%}
+@media(max-width:767px){body[data-variant] main :is(.shore-banner>img,.homer-canvas,.sea-panel){height:190px}}
