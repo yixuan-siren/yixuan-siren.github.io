@@ -85,7 +85,18 @@ if(photoStrip){
 // Filter directory cards by category, and combine the filter with search.
 const blogCategory=new URLSearchParams(location.search).get('category')||'all';
 const selectedCategory=['research','firmware','fun','others'].includes(blogCategory)?blogCategory:'all';
-const applyBlogFilters=()=>{const q=document.querySelector('.local-search')?.value.toLowerCase()||'';document.querySelectorAll('.blog-directory [data-hook="post"]').forEach(card=>{card.hidden=(selectedCategory!=='all'&&card.dataset.blogCategory!==selectedCategory)||!card.textContent.toLowerCase().includes(q)})};
+const archiveSearch=document.querySelector('.research-archive .local-search');
+const applyBlogFilters=()=>{
+  const q=(document.querySelector('.local-search')?.value||'').trim().toLowerCase();
+  let shown=0;
+  document.querySelectorAll('.blog-directory [data-hook="post"]').forEach(card=>{
+    card.hidden=(selectedCategory!=='all'&&card.dataset.blogCategory!==selectedCategory)||!card.textContent.toLowerCase().includes(q);
+    if(!card.hidden)shown++;
+  });
+  const empty=document.querySelector('.archive-empty');if(empty)empty.hidden=shown>0;
+};
+archiveSearch?.addEventListener('input',applyBlogFilters);
+if(archiveSearch&&new URLSearchParams(location.search).has('search'))archiveSearch.focus();
 document.querySelectorAll('[data-blog-filter]').forEach(link=>{if(link.dataset.blogFilter===selectedCategory)link.setAttribute('aria-current','page')});
 applyBlogFilters();
 // Search filters visible posts in the directory.

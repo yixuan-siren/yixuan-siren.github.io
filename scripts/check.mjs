@@ -71,6 +71,17 @@ for(const file of all){
   const u=el.getAttribute(attr);if(u.startsWith('#')&&u.length>1)assert(d.getElementById(decodeURIComponent(u.slice(1))),file+' '+u);else checkLocal(u,route,file);
  }
  if(route==='/')assert.equal(d.querySelectorAll('main > .shore-banner img[src="/assets/paintings/along-the-shore.webp"]').length,1,file);
+ if(route==='/research-blog/'){
+  const archive=d.querySelector('main > .research-archive');
+  assert(archive && d.querySelector('main > .sea-masthead h1'),file);
+  assert.equal(archive.querySelectorAll('input[type="search"][aria-label]').length,1,file);
+  assert.equal(archive.querySelectorAll('[data-blog-filter]').length,5,file);
+  assert(archive.querySelector('details > .blog-photo-gallery .blog-photo-strip img'),file);
+  const posts=[...archive.querySelectorAll('.blog-directory-card')];
+  const links=posts.map(n=>n.querySelector('a')?.getAttribute('href'));
+  assert(posts.length>0 && posts.every(n=>n.querySelector('h2')&&n.querySelector('.blog-directory-year')),file);
+  assert(links.every(Boolean)&&new Set(links).size===links.length,file);
+ }
  if(route==='/portfolio/')assert.equal(d.querySelectorAll('.ed-keywords').length,6);
  if(route==='/about/'||route==='/')assert.equal(d.querySelectorAll('.art-cannon-rock').length,route==='/about/'?1:0);
 }

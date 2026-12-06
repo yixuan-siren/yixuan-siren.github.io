@@ -1,5 +1,6 @@
 // The managed-content build calls this last so generated pages share the same navigation.
 import fs from 'node:fs';
+import {parseHTML} from 'linkedom';
 import path from 'node:path';
 const home=JSON.parse(fs.readFileSync('content/home.json','utf8'));
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
@@ -43,6 +44,21 @@ for(const file of files('site')){
   if(!s.includes('class="ed-affiliation"'))s=s.replace(/(>Postdoctoral Research Fellow<\/span><\/span><\/p>)/,'$1<p class="ed-affiliation">Graduate School of Oceanography<br>University of Rhode Island</p>');
   if(!s.includes('class="ed-focus"'))s=s.replace(/(<div id="comp-kgrz2xr0"[^>]*>[\s\S]*?<\/p>)/,m=>m+'<dl class="ed-focus">'+focus.map(([n,t])=>`<div><dt>${n}</dt><dd>${t}</dd></div>`).join('')+'</dl>');
  }
+ if(route==='/research-blog/'){
+  const d=parseHTML(s).document;
+  const take=selector=>{const el=d.querySelector('main '+selector);if(!el)throw Error('Missing '+selector+' in '+file);return el.outerHTML};
+  const banner=take('.sea-masthead'),categories=take('.blog-category-nav'),gallery=take('.blog-photo-gallery');
+  const directory=take('.blog-directory').replace(/(<span class="blog-directory-year">)([\s\S]*?)(<\/span>)/g,(_,open,html,close)=>{
+   const label=html.replace(/<\/?small\b[^>]*>/g,'');
+   const [date,note]=label.split(' · ');
+   const normalized=date.replace(/^(\d{4})-(\d{2})-(\d{2})$/,(_,y,m,day)=>new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(new Date(Date.UTC(+y,+m-1,+day))));
+   const compact=normalized.replace(/^([A-Za-z]+)(?= \d{1,2},)/,month=>month.slice(0,3));
+   return open+compact+(note?' <small class="archive-status">· '+note+'</small>':'')+close;
+  });
+  const archive='<section class="research-archive" aria-label="Research updates"><div class="archive-tools">'+categories+'<input class="local-search" type="search" aria-label="Search updates" placeholder="Search updates"></div><details class="archive-photos"><summary>Field and lab photos</summary>'+gallery+'</details>'+directory+'<p class="archive-empty" role="status" hidden>No updates match your search.</p></section>';
+  s=s.replace(/(<main\b[^>]*>)[\s\S]*?<\/main>/,(_m,opening)=>opening+banner+archive+'</main>');
+ }
+ if(route.startsWith('/portfolio-collections/'))s=s.replace(/(<p class="project-collaborators") style="[^"]*"/g,'$1');
  if(route==='/portfolio/'){
   const intro='<p class="portfolio-intro">I study how particles move through water, from experiments in an oscillating tank to observations with cameras and drifting floats at sea.</p>';
   // Replace the migrated welcome paragraph on both layouts when building from the archived source.
