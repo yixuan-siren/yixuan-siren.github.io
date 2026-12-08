@@ -4,7 +4,7 @@ import {parseHTML} from 'linkedom';
 import path from 'node:path';
 const home=JSON.parse(fs.readFileSync('content/home.json','utf8'));
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
-const menu=[['Home','/'],['About','/about/'],['Research','/research-blog/'],['Publications','/publications/'],['Portfolio','/portfolio/'],['SIREN','/siren/'],['CV','/documents/Yixuan-Song-CV.pdf']];
+const menu=[['Home','/'],['About','/about/'],['Updates','/research-blog/'],['Publications','/publications/'],['Portfolio','/portfolio/'],['SIREN','/siren/'],['CV','/documents/Yixuan-Song-CV.pdf']];
 function shell(route,art){
  const active=route.startsWith('/post/')?'/research-blog/':route.startsWith('/portfolio-collections/')?'/portfolio/':route.startsWith('/research-blog/')?'/research-blog/':route;
  const links=menu.map(([label,url])=>`<a href="${url}"${active===url?' aria-current="page"':''}${label==='CV'?' class="nav-cv" aria-label="CV (PDF)"':''}>${label}</a>`).join('');
