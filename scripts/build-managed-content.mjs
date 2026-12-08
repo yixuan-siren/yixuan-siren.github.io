@@ -179,11 +179,12 @@ for (const root of ['site','site/_mobile']) {
 // Read the published post cards after inserting managed entries, so every build refreshes both galleries.
 const desktopBlog = parseHTML(fs.readFileSync('site/research-blog/index.html','utf8')).document;
 const galleryImages = new Map();
+const coverOnlyUrls = new Set(posts.filter(p => p.galleryCoverOnly === true && p.coverUrl).map(p => p.url));
 for (const card of desktopBlog.querySelectorAll('.blog-directory-card')) {
   const title = card.querySelector('h2').textContent;
   const url = card.querySelector('a').getAttribute('href');
   const post = parseHTML(fs.readFileSync(`site${url}index.html`,'utf8')).document;
-  const postImages = post.querySelectorAll('figure img, .cruise-blog-post img, [data-hook="post-content"] img');
+  const postImages = coverOnlyUrls.has(url) ? [] : post.querySelectorAll('figure img, .cruise-blog-post img, [data-hook="post-content"] img');
   for (const image of [...card.querySelectorAll('img'), ...postImages]) {
     const src = image.getAttribute('src');
     if (src && !galleryImages.has(src)) galleryImages.set(src, image.getAttribute('alt') || title);

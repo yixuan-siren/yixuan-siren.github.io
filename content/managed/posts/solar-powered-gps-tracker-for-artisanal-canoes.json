@@ -4,8 +4,8 @@
   "date": "2026-12-04",
   "category": "research",
   "summary": "A compact, low-cost GPS tracker for artisanal canoes is nearly ready for release.",
-  "cover": "canoe-tracker-enclosure.webp",
-  "coverAlt": "The assembled GPS tracker with its solar panel visible through the clear enclosure lid",
+  "cover": "canoe-tracker-collage.webp",
+  "coverAlt": "Four views of the canoe tracker showing the waterproof enclosure, solar panel, circuit boards and internal frame",
   "body": [
     {
       "type": "paragraph",
@@ -41,5 +41,6 @@
       ],
       "caption": "The tracker in its waterproof enclosure and three views of the solar panel, electronics and internal frame."
     }
-  ]
+  ],
+  "galleryCoverOnly": true
 }
