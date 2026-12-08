@@ -7,10 +7,39 @@
   "cover": "canoe-tracker-enclosure.webp",
   "coverAlt": "The assembled GPS tracker with its solar panel visible through the clear enclosure lid",
   "body": [
-    {"type": "paragraph", "text": "Our solar-powered GPS tracker for artisanal canoes is nearly ready for its official release. It costs very little to build and measures just 110 mm × 80 mm × 70 mm, including the waterproof enclosure."},
-    {"type": "image", "file": "canoe-tracker-enclosure.webp", "alt": "The assembled tracker with the solar panel just beneath the clear lid", "caption": "The tracker in its waterproof enclosure."},
-    {"type": "image", "file": "canoe-tracker-panel.webp", "alt": "The solar panel mounted on the internal frame, with wiring visible behind it"},
-    {"type": "image", "file": "canoe-tracker-electronics.webp", "alt": "Circuit boards and wiring on the frame beneath the solar panel"},
-    {"type": "image", "file": "canoe-tracker-frame.webp", "alt": "Side view of the frame showing how the wiring fits behind the panel"}
+    {
+      "type": "paragraph",
+      "text": "Our solar-powered GPS tracker for artisanal canoes is nearly ready for its official release. It costs very little to build and measures just 110 mm × 80 mm × 70 mm, including the waterproof enclosure."
+    },
+    {
+      "type": "photoGrid",
+      "photos": [
+        {
+          "file": "canoe-tracker-enclosure.webp",
+          "alt": "The assembled tracker with the solar panel just beneath the clear lid",
+          "width": 256,
+          "height": 244
+        },
+        {
+          "file": "canoe-tracker-panel.webp",
+          "alt": "The solar panel mounted on the internal frame, with wiring visible behind it",
+          "width": 226,
+          "height": 197
+        },
+        {
+          "file": "canoe-tracker-electronics.webp",
+          "alt": "Circuit boards and wiring on the frame beneath the solar panel",
+          "width": 201,
+          "height": 197
+        },
+        {
+          "file": "canoe-tracker-frame.webp",
+          "alt": "Side view of the frame showing how the wiring fits behind the panel",
+          "width": 261,
+          "height": 198
+        }
+      ],
+      "caption": "The tracker in its waterproof enclosure and three views of the solar panel, electronics and internal frame."
+    }
   ]
 }

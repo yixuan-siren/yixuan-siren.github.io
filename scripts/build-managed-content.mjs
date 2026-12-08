@@ -52,6 +52,18 @@ function blocks(item) {
       const alt = required(block.alt,'alt',context);
       return `<figure><img src="${src}" alt="${html(alt)}" loading="lazy">${caption(block)}</figure>`;
     }
+    if (block.type === 'photoGrid') {
+      if (!Array.isArray(block.photos) || block.photos.length !== 4) fail(context + ': photoGrid requires four photos');
+      const photos = block.photos.map(photo => {
+        const {width, height} = photo;
+        if (![width,height].every(v => Number.isSafeInteger(v) && v > 0)) fail(context + ': expected positive image dimensions');
+        const src = media(required(photo.file,'file',context),context);
+        const alt = html(required(photo.alt,'alt',context));
+        return '<img loading="lazy" src="'+src+'" alt="'+alt+'" width="'+width+'" height="'+height+'" style="flex-grow:'+(width/height)+';max-width:'+width+'px">';
+      });
+      const row = pair => '<div class="photo-grid-row">'+pair.join('')+'</div>';
+      return '<figure class="post-photo-grid">'+row(photos.slice(0,2))+row(photos.slice(2))+caption(block)+'</figure>';
+    }
     if (block.type === 'video') {
       const src = media(required(block.file,'file',context),context,'video');
       const label = html(required(block.label,'label',context));
