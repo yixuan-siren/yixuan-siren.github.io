@@ -61,7 +61,7 @@ for(const file of all){
  const route=file.replace(/^site(?:\/_mobile)?/,'').replace(/index\.html$/,'');
  for(const s of ['.ed-links','.ed-menu nav']){
   const nav=[...d.querySelectorAll(s+' a')];
-  assert.deepEqual(nav.map(a=>a.textContent),['Home','About','Research','Publications','Portfolio','SIREN','CV'],file);
+  assert.deepEqual(nav.map(a=>a.textContent),['Home','About','Updates','Publications','Portfolio','SIREN','CV'],file);
   assert.equal(nav.filter(a=>a.hasAttribute('aria-current')).length,route==='/artwork/'?0:1,file);
  }
  assert.equal(d.querySelectorAll('#contact').length,1,file);
