@@ -10,7 +10,11 @@ function shell(route,art){
  const links=menu.map(([label,url])=>`<a href="${url}"${active===url?' aria-current="page"':''}${label==='CV'?' class="nav-cv" aria-label="CV (PDF)"':''}>${label}</a>`).join('');
  const header=`<header id="SITE_HEADER" class="ed-header${art?' over-art':''}"><div class="ed-nav-inner"><a class="ed-name" href="/">Yixuan Song<span>, Ph.D.</span></a><nav class="ed-links" aria-label="Main navigation">${links}</nav><details class="ed-menu"><summary>Menu</summary><nav aria-label="Mobile navigation">${links}</nav></details></div></header>`;
  const profiles=[...home.profiles,{label:'GitHub',url:'https://github.com/EE-Shuan-Song'},{label:'Weibo',url:'https://weibo.com/u/2009934663'}];
- const footer=`<footer id="SITE_FOOTER" class="ed-footer"><div id="contact" class="ed-foot-inner"><div><p class="ed-signature">Yixuan Song</p><p>Graduate School of Oceanography<br>University of Rhode Island</p></div><div class="ed-contact"><a href="mailto:${esc(home.contactEmail)}">${esc(home.contactEmail)}</a><div class="ed-profiles">${profiles.map(x=>`<a href="${esc(x.url)}">${esc(x.label)}</a>`).join('')}</div></div><div class="ed-colophon"><span>© <time data-current-year>${new Date().getFullYear()}</time> Yixuan Song</span><a href="/artwork/">Artwork &amp; Credits</a></div></div></footer>`;
+ const copyright = `© <time data-current-year>${new Date().getFullYear()}</time> Yixuan Song`;
+ const colophon = route === '/publications/'
+  ? `<a href="https://dash.cloudflare.com/4ae45a1395066b82a04a05b42b4d14e8/web-analytics/overview?siteTag~in=2467e0d7653844e69ac586fae53aee09&amp;excludeBots=Yes" rel="noreferrer" aria-label="Website analytics (Cloudflare)" title="Website analytics" style="text-decoration:none">${copyright}</a>`
+  : `<span>${copyright}</span>`;
+ const footer=`<footer id="SITE_FOOTER" class="ed-footer"><div id="contact" class="ed-foot-inner"><div><p class="ed-signature">Yixuan Song</p><p>Graduate School of Oceanography<br>University of Rhode Island</p></div><div class="ed-contact"><a href="mailto:${esc(home.contactEmail)}">${esc(home.contactEmail)}</a><div class="ed-profiles">${profiles.map(x=>`<a href="${esc(x.url)}">${esc(x.label)}</a>`).join('')}</div></div><div class="ed-colophon">${colophon}<a href="/artwork/">Artwork &amp; Credits</a></div></div></footer>`;
  return {header,footer};
 }
 const keywords={
