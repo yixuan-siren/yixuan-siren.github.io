@@ -1,0 +1,37 @@
+{
+  "slug": "revisiting-prana",
+  "title": "又翻出了读博时用的 prana",
+  "date": "2026-12-27",
+  "category": "research",
+  "lang": "zh-Hans",
+  "summary": "让 2015 年的 prana 在 MATLAB R2026b 上跑起来，顺手加上了 PIVlab 的图像预处理功能。",
+  "cover": "",
+  "coverAlt": "",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "今天打开了久违的 prana-master 文件夹。翻着翻着，又动手改起了代码。"
+    },
+    {
+      "type": "paragraph",
+      "text": "prana 是一套用 MATLAB 写的开源工具，可以做粒子图像测速（PIV）、粒子跟踪测速（PTV）和立体粒子图像测速（SPIV）。"
+    },
+    {
+      "type": "paragraph",
+      "text": "我读博初期就用 prana 处理过实验图像，还动手改过一部分 SPIV 的代码。说起来，我的博士导师和 prana 的开发团队有些渊源，这也是我当初选用它的原因之一。"
+    },
+    {
+      "type": "paragraph",
+      "text": "这次，我让这套 2015 年的代码在 MATLAB R2026b 上重新跑了起来，还把 PIVlab 2.62 的图像预处理内核整合进了 prana。"
+    },
+    {
+      "type": "paragraph",
+      "text": "现在可以先挑一对图像，调一调对比度和滤波参数，对照原图看看效果，再用 prana 原有的互相关算法试算一下速度场。参数调好了，再跑整批图像。"
+    },
+    {
+      "type": "link",
+      "text": "在 GitHub 上查看代码和中文手册",
+      "url": "https://github.com/EE-Shuan-Song/prana-master_2027"
+    }
+  ]
+}
