@@ -1,16 +1,16 @@
 {
   "slug": "revisiting-prana",
-  "title": "又翻出了读博时用的 prana",
+  "title": "prana 2027 发布了",
   "date": "2026-12-27",
   "category": "research",
   "lang": "zh-Hans",
-  "summary": "让 2015 年的 prana 在 MATLAB R2026b 上跑起来，顺手加上了 PIVlab 的图像预处理功能。",
+  "summary": "我基于 2015 年的 prana 做了一个独立改进版，适配了 MATLAB R2026b，也整合了 PIVlab 的图像预处理功能。",
   "cover": "",
   "coverAlt": "",
   "body": [
     {
       "type": "paragraph",
-      "text": "今天打开了久违的 prana-master 文件夹。翻着翻着，又动手改起了代码。"
+      "text": "今天又翻出了读博时用过的 prana-master。翻着翻着，我又动手改起了代码。这次还把改好的版本放到了 GitHub 上，取名叫 prana 2027。"
     },
     {
       "type": "paragraph",
