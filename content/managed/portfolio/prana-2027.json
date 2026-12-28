@@ -1,0 +1,106 @@
+{
+  "slug": "prana-2027",
+  "title": "prana 2027 — Modernizing an Open-Source PIV and PTV Toolkit",
+  "date": "2026-12-27",
+  "lang": "en",
+  "summary": "I updated prana for MATLAB R2026b so researchers can preview image filters, test a pair of frames and inspect the resulting velocity field before processing a full experiment.",
+  "cover": "prana-2027-vectors.png",
+  "coverAlt": "The prana 2027 interface showing displacement vectors from a synthetic image pair",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "During my PhD, I used prana to measure how water moves near the wall of an oscillating cylinder. In prana 2027, you can see how an image filter changes the measured velocity field before you process an entire experiment."
+    },
+    {
+      "type": "paragraph",
+      "text": "I built this independent fork from the 2015 release of prana, an open-source MATLAB toolkit. It retains prana’s algorithms for particle image velocimetry (PIV), which measures the displacement of particle patterns, and particle tracking velocimetry (PTV), which follows individual particles."
+    },
+    {
+      "type": "link",
+      "text": "Get prana 2027 on GitHub",
+      "url": "https://github.com/EE-Shuan-Song/prana-master_2027"
+    },
+    {
+      "type": "heading",
+      "text": "Testing one image pair"
+    },
+    {
+      "type": "paragraph",
+      "text": "I updated the code for MATLAB R2026b, redesigned the interface and adapted the image preprocessing routines from PIVlab 2.62. You can compare a filtered image with the original, run prana’s cross-correlation on a single pair and inspect the vectors before applying the settings to the full sequence."
+    },
+    {
+      "type": "image",
+      "file": "prana-2027-preprocess.png",
+      "alt": "The preprocessing window shows the original particle image on the left and a contrast-enhanced preview on the right.",
+      "caption": "Adjusting local contrast in the preview leaves the original image unchanged."
+    },
+    {
+      "type": "paragraph",
+      "text": "The built-in example gives you a way to check the result. The second image shifts the particles three pixels to the right and two pixels up. With preprocessing off, the default two-pass calculation returns 285 vectors. The median displacement matches the imposed shift."
+    },
+    {
+      "type": "image",
+      "file": "prana-2027-vectors.png",
+      "alt": "Arrows point up and to the right across a synthetic displacement field. The reported median components are U = 3 and V = 2.",
+      "caption": "The arrows show displacement direction and the colors show magnitude. The largest deviations occur near the edges of the image."
+    },
+    {
+      "type": "paragraph",
+      "text": "I also added tools to flag outliers, extract profiles and export results. The test suite covers synthetic cases, including a check of stereo reconstruction with known camera parameters. Real stereo experiments still require independent camera calibration and validation."
+    },
+    {
+      "type": "heading",
+      "text": "Measuring flow near an oscillating wall"
+    },
+    {
+      "type": "paragraph",
+      "text": "In my doctoral research with Matt Rau, we wanted to know how far the motion of an oscillating wall reached into the water. We illuminated a thin slice of the tank with a laser sheet and filmed the tracer particles with a high-speed camera. I processed those images with the earlier version of prana."
+    },
+    {
+      "type": "image",
+      "file": "prana-tank-setup.webp",
+      "alt": "A laser sheet crosses a cylindrical tank in front of a high-speed camera. The adjacent image shows tracers above the curved wall with a 10 mm scale bar.",
+      "caption": "The camera looks along the cylinder axis at a cross section of the flow."
+    },
+    {
+      "type": "video",
+      "file": "prana-tank-tracers.mp4",
+      "poster": "prana-tank-poster.webp",
+      "label": "Tracer particles moving near the oscillating cylinder wall in my doctoral PIV experiment",
+      "caption": "Footage from my dissertation defense, shown at one-quarter speed. Compare the motion just above the bright curved wall with the motion farther into the tank."
+    },
+    {
+      "type": "paragraph",
+      "text": "The wall reverses direction before all the water farther in has caught up. At some points in the cycle, adjacent layers move in opposite directions. We compared the PIV measurements with our analytical solution for the flow inside the cylinder."
+    },
+    {
+      "type": "image",
+      "file": "prana-velocity-profiles.webp",
+      "alt": "Measured tangential velocity and analytical curves plotted against radius at two times and against time at a fixed radius of 4.77 cm.",
+      "caption": "At left, the profiles cross zero near the wall. At right, the measurements follow the predicted oscillation at a fixed radius. Song and Rau (2020)."
+    },
+    {
+      "type": "link",
+      "text": "Read our paper in Physics of Fluids",
+      "url": "https://doi.org/10.1063/1.5144415"
+    },
+    {
+      "type": "heading",
+      "text": "Documentation and credits"
+    },
+    {
+      "type": "paragraph",
+      "text": "The repository includes English and Chinese manuals, example images and test scripts. I used OpenAI Codex to help update the code, develop the interface, write tests and prepare the manuals."
+    },
+    {
+      "type": "link",
+      "text": "Read the English user manual",
+      "url": "https://github.com/EE-Shuan-Song/prana-master_2027/blob/main/documentation/Manual_EN.md"
+    },
+    {
+      "type": "link",
+      "text": "See the original prana and PIVlab sources and licenses",
+      "url": "https://github.com/EE-Shuan-Song/prana-master_2027/blob/main/NOTICE.md"
+    }
+  ]
+}

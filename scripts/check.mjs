@@ -100,7 +100,16 @@ for(const file of all){
   assert(posts.length>0 && posts.every(n=>n.querySelector('h2')&&n.querySelector('.blog-directory-year')),file);
   assert(links.every(Boolean)&&new Set(links).size===links.length,file);
  }
- if(route==='/portfolio/')assert.equal(d.querySelectorAll('.ed-keywords').length,6);
+ if(route==='/portfolio/'){
+  const projects=[...d.querySelectorAll('a.item-link-wrapper[href^="/portfolio-collections/my-portfolio/"]')];
+  assert(projects.length>=7,file);
+  assert.equal(new Set(projects.map(a=>a.getAttribute('href'))).size,projects.length,file);
+  for(const project of projects){
+   const labels=project.querySelectorAll('.ed-keywords');
+   assert.equal(labels.length,1,project.getAttribute('href'));
+   assert.equal(project.getAttribute('aria-describedby'),labels[0].id,file);
+  }
+ }
  if(route==='/about/'||route==='/')assert.equal(d.querySelectorAll('.art-cannon-rock').length,route==='/about/'?1:0);
 }
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}
