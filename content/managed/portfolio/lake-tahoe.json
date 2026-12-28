@@ -1,0 +1,62 @@
+{
+  "slug": "lake-tahoe",
+  "legacySlug": "project-title-5",
+  "title": "Lake Tahoe",
+  "date": "2022",
+  "summary": "Fieldwork with UC Davis at Lake Tahoe",
+  "cover": "/assets/944f85_b24c3250a9c84ae688008d0804f509a6-mv2-298014622a.jpg",
+  "coverAlt": "Research boat at the marina on Lake Tahoe",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "In 2022, I traveled to Lake Tahoe for a collaboration with UC Davis. Wildfires in California had brought up an interesting question: ash would first accumulate on the lake’s surface and in the upper water, but within about two days, the visible particles seemed to disappear. Lake Tahoe would look remarkably clear again. Where did those particles go?"
+    },
+    {
+      "type": "image",
+      "file": "/assets/944f85_b24c3250a9c84ae688008d0804f509a6-mv2-298014622a.jpg",
+      "alt": "Research boat at the marina on Lake Tahoe"
+    },
+    {
+      "type": "mediaGrid",
+      "items": [
+        {
+          "type": "image",
+          "file": "/assets/944f85_d7a7364c1af3431ab2d3ac3e46dd3ac4-mv2-05ddd52f76.jpg",
+          "alt": "The rocky shoreline and clear water of Lake Tahoe"
+        },
+        {
+          "type": "image",
+          "file": "/assets/944f85_7fab9ba334734acebcb409e48b478587-mv2-fb085464ea.png",
+          "alt": "Satellite view of Lake Tahoe"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Deploying Buster V2"
+    },
+    {
+      "type": "paragraph",
+      "text": "We brought Buster V2 to the lake and mounted it on a LISST-200X for the field work. Buster V2 uses turbulent pipe flow to break apart particles in situ. Taking it to Tahoe gave me a chance to work with our UC Davis collaborators and use the instrument in a different setting."
+    },
+    {
+      "type": "image",
+      "file": "/assets/944f85_48a0d3cbe4c94ea28008e665f8722622-mv2-de340ee9c5.jpg",
+      "alt": "Buster V2 mounted on the instrument frame"
+    },
+    {
+      "type": "paragraph",
+      "text": "This was also my first time traveling on my own with a research instrument from the East Coast to the West Coast. I had spent a lot of time working on Buster V2, and now I was taking it across the country for a field deployment."
+    },
+    {
+      "type": "image",
+      "file": "/assets/944f85_00b01f3aed3348ee925eca185868ee72-mv2-7b89bfe3d3.jpg",
+      "alt": "Instrument frame suspended above the lake"
+    },
+    {
+      "type": "image",
+      "file": "/assets/944f85_56ef9d09eb0245879680d2b6aeead5d0-mv2-15d23506a7.jpg",
+      "alt": "Instrument package lowered over the side of the boat"
+    }
+  ]
+}

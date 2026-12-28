@@ -18,10 +18,12 @@ const read = (kind) => files(`${base}/${kind}`).map(file => {
   const title = required(item.title, 'title', file);
   const summary = required(item.summary, 'summary', file);
   const date = required(item.date, 'date', file);
+  const years = kind === 'portfolio' && date.match(/^(\d{4})(?:–(\d{4}))?$/);
+  if (years && years[2] && years[2] < years[1]) fail(`${file}: invalid project year range`);
   const monthOnly = kind === 'posts' && /^\d{4}-\d{2}$/.test(date);
-  const isoDate = monthOnly ? `${date}-01` : date;
+  const isoDate = years ? years[1]+'-01-01' : monthOnly ? `${date}-01` : date;
   const parsedDate = new Date(isoDate);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate) || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0,10) !== isoDate) fail(`${file}: date must be valid in ${kind === 'posts' ? 'YYYY-MM or YYYY-MM-DD' : 'YYYY-MM-DD'} format`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate) || Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0,10) !== isoDate) fail(`${file}: invalid date`);
   const displayDate = monthOnly ? monthLabel.format(parsedDate) : date;
   if (!Array.isArray(item.body) || !item.body.length) fail(`${file}: body must contain at least one block`);
   if (kind === 'posts' && !['research','firmware','fun','others'].includes(item.category)) fail(`${file}: category must be research, firmware, fun, or others`);
@@ -33,6 +35,9 @@ function media(name, file, kind = 'image') {
   const pattern = kind === 'video'
     ? /^[a-zA-Z0-9][a-zA-Z0-9._-]*\.mp4$/i
     : /^[a-zA-Z0-9][a-zA-Z0-9._-]*\.(?:png|jpe?g|gif|webp)$/i;
+  // Keep the original project media in the migration packages.
+  if (typeof name === 'string' && /^\/assets\/(?:[\w-]+\/)*[\w.-]+$/.test(name)
+      && pattern.test(path.basename(name)) && fs.existsSync('site'+name)) return name;
   if (typeof name !== 'string' || !pattern.test(name)) fail(`${file}: invalid ${kind} filename in ${uploads}: ${name}`);
   const source = `${uploads}/${name}`;
   if (!fs.existsSync(source)) fail(`${file}: ${kind} not found: ${source}`);
@@ -47,6 +52,10 @@ function blocks(item) {
     if (!block || typeof block !== 'object') fail(`${context}: expected an object`);
     if (block.type === 'paragraph') return `<p>${html(required(block.text,'text',context))}</p>`;
     if (block.type === 'heading') return `<h2>${html(required(block.text,'text',context))}</h2>`;
+    if (block.type === 'mediaGrid') {
+      if (!Array.isArray(block.items) || !block.items.length || block.items.some(m=>!['image','video'].includes(m.type))) fail(context+': expected images or videos');
+      return '<div class="project-media-grid">'+blocks({...item,body:block.items})+'</div>';
+    }
     if (block.type === 'image') {
       const src = media(required(block.file,'file',context),context);
       const alt = required(block.alt,'alt',context);
@@ -90,7 +99,16 @@ function blocks(item) {
   }).join('\n');
 }
 const posts = read('posts');
-const projects = read('portfolio');
+const projects = read('portfolio').sort((a,b) => {
+  if (a.legacySlug && b.legacySlug) return a.legacySlug.localeCompare(b.legacySlug);
+  return Number(!!a.legacySlug)-Number(!!b.legacySlug) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title);
+});
+const credits = JSON.parse(fs.readFileSync(`${base}/project-collaborators.json`, 'utf8'));
+function projectNavigation(item) {
+  const index=projects.indexOf(item);
+  const link=(project,rel,text)=>project ? `<a rel="${rel}" href="/portfolio-collections/my-portfolio/${project.slug}/">${text}</a>` : '';
+  return '<nav class="project-links" aria-label="Other projects">'+link(projects[index-1],'prev','← Previous project')+link(projects[index+1],'next','Next project →')+'</nav>';
+}
 const seen = new Set();
 for (const item of [...posts,...projects]) {
   const prefix = item.kind === 'posts' ? 'post' : 'portfolio-collections/my-portfolio';
@@ -112,7 +130,10 @@ for (const item of [...posts,...projects]) {
     }
     const back = item.kind === 'posts' ? ['/research-blog/','Research &amp; Updates'] : ['/portfolio/','Portfolio'];
     const language = item.lang ? ` lang="${html(item.lang)}"` : '';
-    const article = `<!-- managed-content-page --><article class="cruise-blog-post" data-hook="post"${language}><a class="cruise-blog-back" href="${back[0]}">${back[1]}</a><h1>${html(item.title)}</h1><p class="cruise-blog-date">Yixuan Song · ${html(item.displayDate)}</p>${content}</article>`;
+    const project = item.kind === 'portfolio';
+    const names = project && credits[item.slug];
+    const byline = names?.length ? `<p class="project-collaborators"><strong>${names.length===1?'Collaborator':'Collaborators'}:</strong> ${names.map(html).join(', ')}</p>` : '';
+    const article = `<!-- managed-content-page --><article class="cruise-blog-post" data-hook="post"${language}><a class="cruise-blog-back" href="${back[0]}">${back[1]}</a><h1>${html(item.title)}</h1>${byline}<p class="cruise-blog-date">Yixuan Song · ${html(item.displayDate)}</p>${content}${project?projectNavigation(item):''}</article>`;
     const match = page.match(/<article class="cruise-blog-post"[\s\S]*?<\/article>/);
     if (!match) fail(`Cannot find article template in ${root}`);
     page = page.replace(match[0],() => article);
@@ -121,29 +142,15 @@ for (const item of [...posts,...projects]) {
   }
   item.url = url; item.coverUrl = cover;
 }
-const credits = JSON.parse(fs.readFileSync(`${base}/project-collaborators.json`, 'utf8'));
-for (const [slug, names] of Object.entries(credits)) {
-  const label = names.length === 1 ? 'Collaborator' : 'Collaborators';
-  const byline = `<p class="project-collaborators" style="margin:8px 0 12px;font:16px/1.5 quicksand,sans-serif!important;color:#374d47!important"><strong>${label}:</strong> ${names.map(html).join(', ')}</p>`;
-  for (const root of ['site', 'site/_mobile']) {
-    const file = `${root}/portfolio-collections/my-portfolio/${slug}/index.html`;
-    const source = fs.readFileSync(file, 'utf8');
-    const heading = /(<h1\b[^>]*>[\s\S]*?<\/h1>)(?:<p class="project-collaborators"[^>]*>[\s\S]*?<\/p>)?/;
-    if (!heading.test(source)) fail(`Missing project title in ${file}`);
-    fs.writeFileSync(file, source.replace(heading, (_, title) => title + byline));
-  }
-}
 const managedBlock = /<!-- managed-content-start -->[\s\S]*?<!-- managed-content-end -->/g;
-function insert(file, selector, markup) {
-  let source = fs.readFileSync(file,'utf8');
-  source = source.replace(managedBlock,'');
+function renderPortfolio(file, markup) {
+  const source = fs.readFileSync(file,'utf8');
   const {document} = parseHTML(source);
-  const element = document.querySelector(selector);
-  if (!element) fail(`Missing ${selector} in ${file}`);
-  const opening = element.outerHTML.slice(0, element.outerHTML.indexOf('>')+1);
-  if (!source.includes(opening)) fail(`Cannot locate insertion point in ${file}`);
-  if (markup) source = source.replace(opening, () => `${opening}<!-- managed-content-start -->${markup}<!-- managed-content-end -->`);
-  fs.writeFileSync(file,source);
+  const grid = document.querySelector('.pro-gallery-margin-container');
+  if (!grid || !source.includes(grid.outerHTML)) fail(`Cannot locate portfolio grid in ${file}`);
+  const previous = grid.outerHTML;
+  grid.innerHTML = markup;
+  fs.writeFileSync(file,source.replace(previous,()=>grid.outerHTML));
 }
 function renderBlogDirectory(file, managedCards) {
   const source = fs.readFileSync(file,'utf8');
@@ -170,10 +177,10 @@ const blogCards = ordered(posts).map(p => ({
   timestamp: Date.parse(p.date),
   markup: `<!-- managed-content-start --><article class="blog-directory-card${p.coverUrl?'':' blog-directory-card--text'}" data-hook="post" data-blog-category="${p.category}"><a href="${p.url}">${p.coverUrl?`<img src="${p.coverUrl}" alt="${html(p.coverAlt || p.title)}" loading="lazy">`:''}<div class="blog-directory-copy"><span class="blog-directory-year">${html(p.displayDate)}</span><h2>${html(p.title)}</h2><p>${html(p.summary)}</p><span class="blog-directory-more">Read the update</span></div></a></article><!-- managed-content-end -->`
 }));
-const projectCards = ordered(projects).map(p => `<a class="item-link-wrapper" href="${p.url}" aria-label="${html(p.title)}"><div class="gallery-item-container"><div class="gallery-item-wrapper"><div class="gallery-item-content"><img src="${p.coverUrl}" alt="${html(p.coverAlt || p.title)}" style="width:100%;height:100%;object-fit:cover" loading="lazy"></div></div></div></a>`).join('');
+const projectCards = projects.map(p => `<a class="item-link-wrapper" href="${p.url}" aria-label="${html(p.title)}"><div class="gallery-item-container"><div class="gallery-item-wrapper"><div class="gallery-item-content"><img src="${p.coverUrl}" alt="${html(p.coverAlt || p.title)}" style="width:100%;height:100%;object-fit:cover" loading="lazy"></div></div></div></a>`).join('');
 for (const root of ['site','site/_mobile']) {
   renderBlogDirectory(`${root}/research-blog/index.html`,blogCards);
-  insert(`${root}/portfolio/index.html`,'.pro-gallery-margin-container',projectCards);
+  renderPortfolio(`${root}/portfolio/index.html`,projectCards);
 }
 
 // Read the published post cards after inserting managed entries, so every build refreshes both galleries.

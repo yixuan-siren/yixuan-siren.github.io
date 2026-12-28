@@ -21,16 +21,34 @@ const keywords={
  'prana-2027':['prana 2027','MATLAB','PIV and PTV'],
  'gelcam':['Sediment traps','Time-lapse imaging','Carbon flux'],
  'minion':['Lagrangian floats','Autonomous observation','Particle imaging'],
- 'project-title-1':['North Atlantic','Instrument deployment','Particle breakup'],
- 'project-title-3':['Marine aggregates','Oscillating flow','High-speed imaging'],
- 'project-title-5':['Lake Tahoe','Field sampling','Particle fragmentation'],
- 'project-title-6':['Oscillatory flow','Analytical solution','Particle image velocimetry']
+ 'first-research-cruise':['North Atlantic','Instrument deployment','Particle breakup'],
+ 'disaggregation-tank':['Marine aggregates','Oscillating flow','High-speed imaging'],
+ 'lake-tahoe':['Lake Tahoe','Field sampling','Particle fragmentation'],
+ 'stokes-second-problem':['Oscillatory flow','Analytical solution','Particle image velocimetry']
 };
+const projectRoot='/portfolio-collections/my-portfolio/';
+const publishedProjects=fs.readdirSync('content/managed/portfolio').filter(f=>f.endsWith('.json'))
+ .map(f=>JSON.parse(fs.readFileSync('content/managed/portfolio/'+f,'utf8'))).filter(p=>!p.draft);
+const redirects=new Map();
+for(const p of publishedProjects){
+ if(!p.legacySlug)continue;
+ if(!/^project-title-[1356]$/.test(p.legacySlug)||redirects.has(p.legacySlug)||!/^[-a-z0-9]+$/.test(p.slug)) throw Error('Invalid project alias for '+p.slug);
+ redirects.set(p.legacySlug,projectRoot+p.slug+'/');
+}
 const focus=[['Ocean Instrumentation','Autonomous observing systems and underwater sensing.'],['Particle Dynamics','Experiments on particle deformation, breakup, and settling.'],['Ocean Processes','Particle transport, episodic export, and ocean carbon cycling.']];
 const files=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(path.join(dir,e.name)):e.name.endsWith('.html')?[path.join(dir,e.name)]:[]);
 for(const file of files('site')){
  const route=file.replace(/^site(?:\/_mobile)?/,'').replace(/index\.html$/,'');
  let s=fs.readFileSync(file,'utf8');const before=s;
+ const legacy=route.startsWith(projectRoot) && route.slice(projectRoot.length,-1);
+ if(redirects.has(legacy)){
+  const target=redirects.get(legacy);
+  const link=esc(target);
+  const redirect='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Project moved | Yixuan Song</title><link rel="canonical" href="https://yixuan-siren.github.io'+link+'"><meta http-equiv="refresh" content="0;url='+link+'"></head><body><a href="'+link+'">Continue to the project</a></body></html>';
+  if(s!==redirect)fs.writeFileSync(file,redirect);
+  continue;
+ }
+ for(const [slug,target] of redirects)s=s.replaceAll(projectRoot+slug+'/',target);
  const paint=['/','/siren/','/about/','/publications/','/portfolio/','/research-blog/'].includes(route);
  const {header,footer}=shell(route,paint);
  // Match only the website header/footer. Posts also contain article-level headers.
@@ -65,7 +83,6 @@ for(const file of files('site')){
   const archive='<section class="research-archive" aria-label="Research updates"><div class="archive-tools">'+categories+'<input class="local-search" type="search" aria-label="Search updates" placeholder="Search updates"></div><details class="archive-photos" open><summary>Field and lab photos</summary>'+gallery+'</details>'+directory+'<p class="archive-empty" role="status" hidden>No updates match your search.</p></section>';
   s=s.replace(/(<main\b[^>]*>)[\s\S]*?<\/main>/,(_m,opening)=>opening+banner+archive+'</main>');
  }
- if(route.startsWith('/portfolio-collections/'))s=s.replace(/(<p class="project-collaborators") style="[^"]*"/g,'$1');
  if(route==='/portfolio/'){
   const intro='<p class="portfolio-intro">I study how particles move through water, from experiments in an oscillating tank to observations with cameras and drifting floats at sea.</p>';
   // Replace the migrated welcome paragraph on both layouts when building from the archived source.
@@ -117,3 +134,9 @@ for (const root of ['site','site/_mobile']) {
   const folder=path.join(root,route);fs.mkdirSync(folder,{recursive:true});fs.writeFileSync(path.join(folder,'index.html'),page);
  }
 }
+
+// Only the canonical project pages belong in the sitemap.
+const sitemapFile='site/sitemap.xml';
+const sitemap=fs.readFileSync(sitemapFile,'utf8').replace(/<url><loc>https:\/\/yixuan-siren\.github\.io\/portfolio-collections\/my-portfolio\/[^<]*<\/loc><\/url>/g,'');
+const projectLinks=publishedProjects.map(p=>'<url><loc>https://yixuan-siren.github.io'+projectRoot+p.slug+'/</loc></url>').join('');
+fs.writeFileSync(sitemapFile,sitemap.replace('</urlset>',projectLinks+'</urlset>'));

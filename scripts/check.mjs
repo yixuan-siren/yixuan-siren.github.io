@@ -5,6 +5,15 @@ import {parseHTML} from 'linkedom';
 const manifest=JSON.parse(fs.readFileSync('migration/manifest.json','utf8'));
 assert.equal(manifest.failures.length,0,'Asset downloads must succeed');
 let checked=0;const errors=[];
+const portfolioRoot='/portfolio-collections/my-portfolio/';
+const projectFiles=fs.readdirSync('content/managed/portfolio').filter(f=>f.endsWith('.json'))
+  .map(f=>JSON.parse(fs.readFileSync('content/managed/portfolio/'+f,'utf8'))).filter(p=>!p.draft);
+const projectPaths=projectFiles.map(p=>portfolioRoot+p.slug+'/');
+const credits=JSON.parse(fs.readFileSync('content/managed/project-collaborators.json','utf8'));
+const moved=new Map(projectFiles.filter(p=>p.legacySlug).map(p=>[portfolioRoot+p.legacySlug+'/',portfolioRoot+p.slug+'/']));
+const sitemap=fs.readFileSync('site/sitemap.xml','utf8');
+for(const route of projectPaths)assert(sitemap.includes(route+'</loc>'),route);
+assert(!sitemap.includes(portfolioRoot+'project-title-'));
 function checkLocal(url,base,context){
   if(!url||/^(?:https?:|mailto:|data:|#|tel:)/.test(url))return;
   const resolved=new URL(url,'https://local.test'+base);let file=path.join('site',decodeURIComponent(resolved.pathname));
@@ -20,6 +29,14 @@ for(const page of manifest.pages)for(const mobile of [false,true]){
   const route=page.route;const file=path.join('site',mobile?'_mobile':'',route,'index.html');
   const {document:d}=parseHTML(fs.readFileSync(file,'utf8'));
   assert(d.querySelector('title')?.textContent,`Title required: ${file}`);
+  if(moved.has(route)){
+    const target=moved.get(route);
+    assert.equal(d.querySelector('meta[http-equiv="refresh"]')?.getAttribute('content'),'0;url='+target,file);
+    assert.equal(d.querySelector('link[rel="canonical"]')?.getAttribute('href'),'https://yixuan-siren.github.io'+target,file);
+    assert.equal(d.querySelector('a')?.getAttribute('href'),target,file);
+    assert(fs.existsSync(path.join('site',mobile?'_mobile':'',target,'index.html')),file);
+    continue;
+  }
   assert(d.querySelector('#contact'),`Contact anchor required: ${file}`);
   for(const el of d.querySelectorAll('[href],[src],[poster]')){
     for(const attr of ['href','src','poster'])if(el.hasAttribute(attr)){
@@ -59,6 +76,17 @@ const all=htmlFiles('site');
 for(const file of all){
  const d=parseHTML(fs.readFileSync(file,'utf8')).document;
  const route=file.replace(/^site(?:\/_mobile)?/,'').replace(/index\.html$/,'');
+ if(moved.has(route))continue;
+ assert(!d.querySelector('a[href*="/my-portfolio/project-title-"]'),file);
+ if(route.startsWith(portfolioRoot)){
+  assert(projectPaths.includes(route),file);
+  const article=d.querySelector('article.cruise-blog-post');
+  assert(article?.querySelector('.cruise-blog-back[href="/portfolio/"]'),file);
+  assert.equal(d.querySelector('link[rel="canonical"]')?.getAttribute('href'),'https://yixuan-siren.github.io'+route,file);
+  const names=credits[route.split('/').at(-2)];
+  assert.equal(article.querySelectorAll('.project-collaborators').length,names?.length?1:0,file);
+  if(names)assert(article.querySelector('h1 + .project-collaborators')?.textContent.endsWith(names.join(', ')),file);
+ }
  for(const s of ['.ed-links','.ed-menu nav']){
   const nav=[...d.querySelectorAll(s+' a')];
   assert.deepEqual(nav.map(a=>a.textContent),['Home','About','Updates','Publications','Portfolio','SIREN','CV'],file);
@@ -102,7 +130,7 @@ for(const file of all){
  }
  if(route==='/portfolio/'){
   const projects=[...d.querySelectorAll('a.item-link-wrapper[href^="/portfolio-collections/my-portfolio/"]')];
-  assert(projects.length>=7,file);
+  assert.deepEqual(projects.map(a=>a.getAttribute('href')).sort(),[...projectPaths].sort(),file);
   assert.equal(new Set(projects.map(a=>a.getAttribute('href'))).size,projects.length,file);
   for(const project of projects){
    const labels=project.querySelectorAll('.ed-keywords');

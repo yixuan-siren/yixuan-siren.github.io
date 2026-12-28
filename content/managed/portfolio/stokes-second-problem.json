@@ -1,0 +1,52 @@
+{
+  "slug": "stokes-second-problem",
+  "legacySlug": "project-title-6",
+  "title": "Extension to Stokes’ Second Problem",
+  "date": "2020",
+  "summary": "Laminar oscillatory flow inside a cylinder and its analytical solution",
+  "cover": "/assets/944f85_ceb16de4e40f445bb1b89a6f06f0b80b-mv2-508f0306dd.png",
+  "coverAlt": "High-speed camera, prism, laser, mirror and cylindrical tank in the PIV experiment",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "The rotating–oscillating tank works a little like a drum washing machine, combining steady rotation with a sinusoidal oscillation. In the Disaggregation Tank project, I described how I used it to study marine snow aggregates. Here, the focus is on the flow itself."
+    },
+    {
+      "type": "image",
+      "file": "/assets/944f85_ceb16de4e40f445bb1b89a6f06f0b80b-mv2-508f0306dd.png",
+      "alt": "High-speed camera, prism, laser, mirror and cylindrical tank in the PIV experiment"
+    },
+    {
+      "type": "heading",
+      "text": "An analytical solution for oscillatory flow"
+    },
+    {
+      "type": "paragraph",
+      "text": "One thing I find elegant about this setup is that the simplified two-dimensional Navier–Stokes equations can be solved analytically. The solution extends Stokes’ second problem from an oscillating flat wall to a cylindrical geometry. Once the tank geometry and motion are specified, we can describe the flow at different radial positions and phases of the oscillation."
+    },
+    {
+      "type": "image",
+      "file": "/assets/944f85_f6c3192a2b0a4a92bb55a01fe0c678ae-mv2-b369257f02.png",
+      "alt": "Analytical comparison of oscillatory flow inside a cylinder and near a flat plate"
+    },
+    {
+      "type": "heading",
+      "text": "Measuring the flow with PIV"
+    },
+    {
+      "type": "paragraph",
+      "text": "We used particle image velocimetry (PIV) to measure the flow and compare it with the analytical solution. The PIV videos are also a nice way to see the different layers of fluid moving through an oscillation cycle. They make something described by equations much easier to picture: how the motion of the cylinder wall is transmitted into the fluid, and how the flow changes from the wall toward the center."
+    },
+    {
+      "type": "video",
+      "file": "/assets/file-f073564286.mp4",
+      "poster": "/assets/portfolio-posters/stokes-layer.webp",
+      "label": "Tracer particles near the oscillating cylinder wall"
+    },
+    {
+      "type": "image",
+      "file": "/assets/944f85_f9f4a693706d4cc596f256a92c19734c-mv2-f4b8555ce0.png",
+      "alt": "Tangential velocity profiles at six phases of the oscillation"
+    }
+  ]
+}

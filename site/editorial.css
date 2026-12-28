@@ -226,3 +226,30 @@ body[data-variant] .art-along-the-shore img{object-position:50% 55%}
 .post-photo-grid .photo-grid-row{display:flex;align-items:center;justify-content:center;gap:6px}
 .post-photo-grid .photo-grid-row+.photo-grid-row{margin-top:6px}
 .cruise-blog-post .photo-grid-row img{display:block;flex-basis:0;min-width:0;width:0;height:auto;object-fit:contain}
+
+/* Size the old page containers to their content, including the new mastheads. */
+#PAGES_CONTAINER:has(> .homer-banner,> .shore-banner)>#SITE_PAGES{height:auto;min-height:0}
+#PAGES_CONTAINER [data-mesh-id="comp-lm742hoainlineContent-gridContainer"]{min-height:0}
+#PAGES_CONTAINER #TPAMultiSection_kgta8vi5{margin-top:0;height:auto}
+body[data-page="post"] #masterPage{min-height:100svh;grid-template-rows:auto 0 1fr auto}
+@media(max-width:767px){
+  body[data-variant] #PAGES_CONTAINER .homer-canvas h1{top:auto;bottom:16px;height:auto;line-height:1.12}
+}
+/* Size the original photos to the text sections, even on short screens. */
+body[data-variant="mobile"] #comp-ki8yae46{
+  background:linear-gradient(#0c242ed9,#0c242ed9),url(/assets/944f85_d91130500a9d44fb8882f3e3f39c39fd-mv2-899010a519.jpg) center/cover var(--ed-ocean);
+}
+body[data-page="about"] #comp-kicwmy1m{
+  background:linear-gradient(90deg,#0c242ed9,rgba(12,36,46,.72) 46%,rgba(12,36,46,.25)),url(/assets/944f85_870fc4975c9b43a6847c0731d682722e-mv2-4b495f2904.jpg) center/cover var(--ed-ocean);
+}
+body[data-variant="mobile"] #comp-kicwmy35{background-color:rgba(12,36,46,.38)}
+body[data-page="about"] #comp-kgs1l3uv :is(h1,span){color:white!important}
+body[data-page="about"] #comp-kgs1zvdw a{background-color:var(--ed-ocean);color:white}
+body main .cruise-blog-post .project-collaborators{font-size:var(--ed-small);line-height:1.55;margin:0 0 6px}
+.cruise-blog-post:has(.project-links) figure img{width:auto;max-width:100%;margin-inline:auto}
+.cruise-blog-post:has(.project-links) video{width:auto!important;max-width:100%;max-height:72svh;object-fit:contain;margin-inline:auto}
+.project-media-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:center;margin:2em 0}
+.cruise-blog-post .project-media-grid figure{margin:0}
+.project-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid var(--ed-line);margin-top:2.5em;padding-top:1em;font-size:var(--ed-small)}
+.project-links a[rel=next]{margin-left:auto}
+@media(max-width:540px){.project-media-grid{grid-template-columns:minmax(0,1fr)}}

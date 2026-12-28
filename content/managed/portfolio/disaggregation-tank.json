@@ -1,0 +1,88 @@
+{
+  "slug": "disaggregation-tank",
+  "legacySlug": "project-title-3",
+  "title": "Disaggregation Tank",
+  "date": "2020–2023",
+  "summary": "Growing marine snow and studying its breakup in the same tank",
+  "cover": "/assets/944f85_8b61c331a33041b6839e30025607029c-mv2-4cc02c20c5.png",
+  "coverAlt": "Four high-speed images showing the breakup of a marine aggregate",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "I designed and built this apparatus during my PhD to study how diatom aggregates deform and break apart. One idea behind the design was simple: grow marine snow and run the experiments in the same tank, without having to move these fragile aggregates by hand."
+    },
+    {
+      "type": "image",
+      "file": "/assets/944f85_36a5904781d2417aaec063552bcf45d5-mv2-03452ba87d.png",
+      "alt": "Schematic of the camera, light sheet, cylindrical tank, timing belts and servo motor"
+    },
+    {
+      "type": "heading",
+      "text": "Creating shear in the tank"
+    },
+    {
+      "type": "paragraph",
+      "text": "The setup works a little like a drum washing machine, combining steady rotation with a sinusoidal oscillation. What I find particularly elegant is that the simplified two-dimensional Navier–Stokes equations admit an analytical solution for the laminar flow. With the tank geometry and motion specified, an aggregate’s radial position and the phase of oscillation tell us about the flow around it. Compared with a Taylor–Couette setup, aggregates are also less likely to hit the cylinder wall during an experiment."
+    },
+    {
+      "type": "video",
+      "file": "/assets/file-2f17e42958.mp4",
+      "poster": "/assets/portfolio-posters/tank-rotation.webp",
+      "label": "Aggregates in the rotating tank"
+    },
+    {
+      "type": "heading",
+      "text": "Watching aggregates break apart"
+    },
+    {
+      "type": "paragraph",
+      "text": "Using high-speed imaging, I could watch individual aggregates deform, stretch, and eventually break apart. These are soft, irregular particles with no fixed shape, and following how their shapes change is an important part of understanding their breakup. This tank became the center of my laboratory work throughout my PhD, connecting an apparatus I built with a flow I could describe mathematically and particle behavior I could observe directly."
+    },
+    {
+      "type": "image",
+      "file": "/assets/944f85_8b61c331a33041b6839e30025607029c-mv2-4cc02c20c5.png",
+      "alt": "Four high-speed images showing the breakup of a marine aggregate"
+    },
+    {
+      "type": "mediaGrid",
+      "items": [
+        {
+          "type": "video",
+          "file": "/assets/portfolio-videos/ezgif-5-79bd194cc0.mp4",
+          "poster": "/assets/portfolio-posters/ezgif-5-79bd194cc0.jpg",
+          "label": "Aggregate motion, sequence 1"
+        },
+        {
+          "type": "video",
+          "file": "/assets/portfolio-videos/ezgif-5-bc7e1700ef.mp4",
+          "poster": "/assets/portfolio-posters/ezgif-5-bc7e1700ef.jpg",
+          "label": "Aggregate motion, sequence 2"
+        },
+        {
+          "type": "video",
+          "file": "/assets/portfolio-videos/ezgif-5-f9d76648c5.mp4",
+          "poster": "/assets/portfolio-posters/ezgif-5-f9d76648c5.jpg",
+          "label": "Aggregate motion, sequence 3"
+        },
+        {
+          "type": "video",
+          "file": "/assets/portfolio-videos/ezgif-5-9ccc69051d.mp4",
+          "poster": "/assets/portfolio-posters/ezgif-5-9ccc69051d.jpg",
+          "label": "Aggregate motion, sequence 4"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "file": "/assets/portfolio-videos/gray_bk_2.mp4",
+      "poster": "/assets/portfolio-posters/gray_bk_2.jpg",
+      "label": "Particles in the light sheet near the curved tank wall"
+    },
+    {
+      "type": "video",
+      "file": "/assets/file-a0ce77f952.mp4",
+      "poster": "/assets/portfolio-posters/tank-particles.webp",
+      "label": "Particles illuminated in the tank"
+    }
+  ]
+}

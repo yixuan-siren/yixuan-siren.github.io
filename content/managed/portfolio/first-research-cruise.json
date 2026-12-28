@@ -1,0 +1,59 @@
+{
+  "slug": "first-research-cruise",
+  "legacySlug": "project-title-1",
+  "title": "First Research Cruise",
+  "date": "2022",
+  "summary": "North Atlantic fieldwork aboard the R/V Sharp",
+  "cover": "/assets/944f85_a760bc88650649c78c76da5b53c2b22e-mv2-687024a62d.jpg",
+  "coverAlt": "An instrument on a line beside the research vessel",
+  "body": [
+    {
+      "type": "paragraph",
+      "text": "In late April and early May 2022, I joined my first research cruise aboard the University of Delaware's R/V Sharp. We sailed from Lewes, Delaware, to the North American continental shelf, visiting Georges Bank and ending at Hudson Canyon. During nearly two weeks at sea, six scientists and six crew members worked together, with collaborators from the Naval Research Laboratory, Rutgers University, and the University of New Hampshire."
+    },
+    {
+      "type": "image",
+      "file": "/assets/944f85_cc5c0558da094e41abd2d35c9c0f2fbe-mv2-7049e2565c.jpg",
+      "alt": "The research vessel at the dock"
+    },
+    {
+      "type": "heading",
+      "text": "Deploying instruments in the North Atlantic"
+    },
+    {
+      "type": "paragraph",
+      "text": "I was primarily responsible for preparing and deploying iDAS (Buster V2), an instrument that uses turbulent pipe flow to break apart in situ marine particles. The first nine of its 19 deployments failed. After replacing nearly every component and investigating the problem, I found that the 9 V batteries could not supply sufficient voltage at low temperatures. I also learned about and participated in the deployment of other instruments, including a VMP250 to measure turbulent dissipation rates, HOLO2, and LISST 100X. The cruise introduced me to the challenges of troubleshooting instruments at sea and the teamwork that makes field research possible."
+    },
+    {
+      "type": "image",
+      "file": "/assets/944f85_ad0a821b7fe14a3a8207143f94e00174-mv2-97e0e9a042.png",
+      "alt": "Scientific instruments secured in a deployment frame"
+    },
+    {
+      "type": "image",
+      "file": "/assets/944f85_412069f5c4fa4d979c2ba991cda228b4-mv2-712175274b.png",
+      "alt": "Crew members handling a line on deck"
+    },
+    {
+      "type": "image",
+      "file": "/assets/944f85_eed0071f597148d98a80bd891258428d-mv2-935eabaa3c.png",
+      "alt": "Team members checking equipment on deck"
+    },
+    {
+      "type": "image",
+      "file": "/assets/944f85_e345903664a14dce835c3c7548d4d4db-mv2-1077b41d28.png",
+      "alt": "Lifting the instrument frame over the side of the ship"
+    },
+    {
+      "type": "image",
+      "file": "/assets/944f85_a760bc88650649c78c76da5b53c2b22e-mv2-687024a62d.jpg",
+      "alt": "An instrument on a line beside the research vessel"
+    },
+    {
+      "type": "video",
+      "file": "/assets/file-7626c2202a.mp4",
+      "poster": "/assets/portfolio-posters/cruise-deployment.webp",
+      "label": "Instrument deployment alongside the R/V Sharp"
+    }
+  ]
+}
